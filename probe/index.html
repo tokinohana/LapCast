@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>LapCast browser access check</title>
+<style>
+  body { font-family: system-ui, sans-serif; }
+  input, button { font: inherit; }
+  li { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>Browser access check</h1>
+<p>
+  <label for="token">WAQI token (kept only until you close this page)</label><br>
+  <input id="token" type="password" autocomplete="off">
+</p>
+<p><button id="run" type="button">Run checks</button></p>
+<p id="summary" role="status">Not run yet.</p>
+<ol id="results"></ol>
+<script type="module" src="probe.js"></script>
+</body>
+</html>

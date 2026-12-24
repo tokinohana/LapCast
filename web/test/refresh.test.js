@@ -82,6 +82,25 @@ test("requests carry coordinates rounded to 2 decimals", async () => {
   assert.ok(urls.some((url) => url.includes("/geo:-6.18;106.83/")));
 });
 
+test("the saved place is rounded to 2 decimals", async () => {
+  const { run } = setUp();
+  const { place } = (await run()).snapshot;
+  assert.deepEqual([place.latitude, place.longitude], [-6.18, 106.83]);
+});
+
+test("a precise manual place is rounded in requests", async () => {
+  const manualPlace = { name: "Exact", latitude: -6.92345, longitude: 107.61234 };
+  const { urls, run } = setUp({ settings: { manualPlace }, geolocation: DENIED });
+  await run();
+  for (const url of urls) assert.doesNotMatch(url, /6\.923|107\.612/);
+});
+
+test("an HTTP error is a failure even if its body looks valid", async () => {
+  const errorWithBody = () => ({ ok: false, json: async () => readFixture("waqi-station.json") });
+  const { run } = setUp({ broken: { [HOSTS.station]: errorWithBody } });
+  assert.equal((await run()).snapshot.now.station, null);
+});
+
 test("all requests start before any has finished", async () => {
   const { run } = setUp();
   let release;
@@ -178,12 +197,26 @@ for (const [name, geolocation] of Object.entries({ denied: DENIED, "not supporte
   });
 }
 
-test("location timing out uses the last saved place, with its name", async () => {
+test("location timing out uses the last saved place, not the manual one", async () => {
   const { run } = setUp({ settings: { manualPlace: MANUAL_PLACE } });
-  await run({ geolocation: DENIED });
+  const { snapshot: first } = await run();
   const { status, snapshot } = await run({ geolocation: TIMED_OUT });
   assert.equal(status, "updated");
-  assert.equal(snapshot.place.name, "Bandung");
+  assert.equal(first.place.name, "Current location");
+  assert.deepEqual(snapshot.place, first.place);
+});
+
+for (const [name, geolocation] of Object.entries({ denied: DENIED, "not supported": undefined })) {
+  test(`location ${name} does not reuse the last saved place`, async () => {
+    const { run } = setUp({ settings: { manualPlace: MANUAL_PLACE } });
+    await run();
+    assert.deepEqual((await run({ geolocation })).snapshot.place, MANUAL_PLACE);
+  });
+}
+
+test("location timing out on the first run uses the manual place if there is one", async () => {
+  const { run } = setUp({ settings: { manualPlace: MANUAL_PLACE }, geolocation: TIMED_OUT });
+  assert.deepEqual((await run()).snapshot.place, MANUAL_PLACE);
 });
 
 test("location timing out on the first run asks for a manual place", async () => {

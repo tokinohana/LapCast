@@ -2848,6 +2848,54 @@
      "reason": null
     }
    ]
+  },
+  {
+   "name": "later go beats an earlier caution with a lower penalty",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "CAUTION",
+     "pm25": 10,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 35,
+     "apparentTemp": 31,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "CAUTION",
+     "pm25": 10,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 1.0973
+     },
+     "reason": null
+    }
+   ]
   }
  ]
 }

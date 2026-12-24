@@ -4,6 +4,8 @@ const STORM_CODES = [95, 96, 97, 99];
 const LIMITED_FACTORS = ["pm25", "ozone", "apparentTemp", "rainMm", "gustKmh", "rainProb", "uv"];
 const REQUIRED_CONDITIONS = ["pm25", "apparentTemp", "rainMm", "weatherCode"];
 
+export const isStorm = (weatherCode) => STORM_CODES.includes(weatherCode);
+
 const truncateToOneDecimal = (value) => Math.trunc(value * 10) / 10;
 
 function limitVerdict(value, { caution, skip }) {
@@ -19,7 +21,7 @@ function limitedFactor(factor, rawValue, limits) {
 }
 
 function thunderstormVerdict(weatherCode, adjacentStorm) {
-  if (STORM_CODES.includes(weatherCode)) return "SKIP";
+  if (isStorm(weatherCode)) return "SKIP";
   if (adjacentStorm) return "CAUTION";
   return isMissing(weatherCode) ? "NO_DATA" : "GO";
 }

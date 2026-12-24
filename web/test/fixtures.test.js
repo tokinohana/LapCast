@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-
-const readFixture = (name) =>
-  JSON.parse(readFileSync(new URL(`../../fixtures/${name}`, import.meta.url), "utf8"));
+import { readFixture } from "./fixtures.js";
 
 function assertHourlyFields(response, fields) {
   const { hourly } = response;

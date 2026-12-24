@@ -1,5 +1,5 @@
 {
- "note": "Expected values follow RULES.md. Compare decimals with tolerance 0.05. Shared by the webapp (JavaScript) and Android (Kotlin): both must pass every case. In now cases, hours not listed have no forecast, and hour verdicts are already worked out. now_pm25 lists the PM2.5 used for each hour, starting with the current one. In windows cases, hours not listed have no forecast, and expected has one entry per day, starting with today.",
+ "note": "Expected values follow RULES.md. Compare decimals with tolerance 0.05. Shared by the webapp (JavaScript) and Android (Kotlin): both must pass every case. In now cases, hours not listed have no forecast, and hour verdicts are already worked out. now_pm25 lists the PM2.5 used for each hour, starting with the current one. In windows cases, hours not listed have no forecast, and expected has one entry per day, starting with today. hour_list cases hold API responses and the hours they must become.",
  "hour": [
   {
    "name": "clean morning",
@@ -2894,6 +2894,577 @@
       "penalty": 1.0973
      },
      "reason": null
+    }
+   ]
+  }
+ ],
+ "station": [
+  {
+   "name": "fresh and near",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": 20,
+    "distanceKm": 7,
+    "measuredAt": "2027-01-10T05:15"
+   },
+   "valid": true
+  },
+  {
+   "name": "no pm25",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": null,
+    "distanceKm": 7,
+    "measuredAt": "2027-01-10T05:15"
+   },
+   "valid": false
+  },
+  {
+   "name": "exactly 10 km",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": 20,
+    "distanceKm": 10,
+    "measuredAt": "2027-01-10T05:15"
+   },
+   "valid": true
+  },
+  {
+   "name": "just over 10 km",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": 20,
+    "distanceKm": 10.1,
+    "measuredAt": "2027-01-10T05:15"
+   },
+   "valid": false
+  },
+  {
+   "name": "unknown distance",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": 20,
+    "distanceKm": null,
+    "measuredAt": "2027-01-10T05:15"
+   },
+   "valid": false
+  },
+  {
+   "name": "exactly 2 hours old",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": 20,
+    "distanceKm": 7,
+    "measuredAt": "2027-01-10T03:40"
+   },
+   "valid": true
+  },
+  {
+   "name": "just over 2 hours old",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": 20,
+    "distanceKm": 7,
+    "measuredAt": "2027-01-10T03:39"
+   },
+   "valid": false
+  },
+  {
+   "name": "10 minutes ahead",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": 20,
+    "distanceKm": 7,
+    "measuredAt": "2027-01-10T05:50"
+   },
+   "valid": true
+  },
+  {
+   "name": "11 minutes ahead",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": 20,
+    "distanceKm": 7,
+    "measuredAt": "2027-01-10T05:51"
+   },
+   "valid": false
+  },
+  {
+   "name": "unknown time",
+   "now": "2027-01-10T05:40",
+   "reading": {
+    "pm25": 20,
+    "distanceKm": 7,
+    "measuredAt": null
+   },
+   "valid": false
+  }
+ ],
+ "hour_list": [
+  {
+   "name": "five fields come from the next hour",
+   "weather": {
+    "utc_offset_seconds": 25200,
+    "hourly": {
+     "time": [
+      "2027-01-10T05:00",
+      "2027-01-10T06:00",
+      "2027-01-10T07:00"
+     ],
+     "apparent_temperature": [
+      28,
+      29,
+      30
+     ],
+     "precipitation": [
+      0.1,
+      0.2,
+      0.3
+     ],
+     "precipitation_probability": [
+      10,
+      20,
+      30
+     ],
+     "weather_code": [
+      1,
+      2,
+      3
+     ],
+     "wind_gusts_10m": [
+      11,
+      12,
+      13
+     ],
+     "uv_index": [
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "air": {
+    "utc_offset_seconds": 25200,
+    "hourly": {
+     "time": [
+      "2027-01-10T05:00",
+      "2027-01-10T06:00",
+      "2027-01-10T07:00"
+     ],
+     "pm2_5": [
+      20,
+      21,
+      22
+     ],
+     "ozone": [
+      60,
+      61,
+      62
+     ]
+    }
+   },
+   "expected": [
+    {
+     "start": "2027-01-10T05:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 28,
+     "rainMm": 0.2,
+     "rainProb": 20,
+     "weatherCode": 2,
+     "gustKmh": 12,
+     "uv": 5,
+     "adjacentStorm": false
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "pm25": 21,
+     "ozone": 61,
+     "apparentTemp": 29,
+     "rainMm": 0.3,
+     "rainProb": 30,
+     "weatherCode": 3,
+     "gustKmh": 13,
+     "uv": 6,
+     "adjacentStorm": false
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "pm25": 22,
+     "ozone": 62,
+     "apparentTemp": 30,
+     "rainMm": null,
+     "rainProb": null,
+     "weatherCode": null,
+     "gustKmh": null,
+     "uv": null,
+     "adjacentStorm": false
+    }
+   ]
+  },
+  {
+   "name": "storm marks the hour before and after",
+   "weather": {
+    "utc_offset_seconds": 25200,
+    "hourly": {
+     "time": [
+      "2027-01-10T04:00",
+      "2027-01-10T05:00",
+      "2027-01-10T06:00",
+      "2027-01-10T07:00",
+      "2027-01-10T08:00",
+      "2027-01-10T09:00"
+     ],
+     "apparent_temperature": [
+      29,
+      29,
+      29,
+      29,
+      29,
+      29
+     ],
+     "precipitation": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "precipitation_probability": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+     ],
+     "weather_code": [
+      1,
+      1,
+      1,
+      95,
+      1,
+      1
+     ],
+     "wind_gusts_10m": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+     ],
+     "uv_index": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "air": {
+    "utc_offset_seconds": 25200,
+    "hourly": {
+     "time": [
+      "2027-01-10T04:00",
+      "2027-01-10T05:00",
+      "2027-01-10T06:00",
+      "2027-01-10T07:00",
+      "2027-01-10T08:00",
+      "2027-01-10T09:00"
+     ],
+     "pm2_5": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+     ],
+     "ozone": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    }
+   },
+   "expected": [
+    {
+     "start": "2027-01-10T04:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": 0,
+     "rainProb": 10,
+     "weatherCode": 1,
+     "gustKmh": 15,
+     "uv": 1,
+     "adjacentStorm": false
+    },
+    {
+     "start": "2027-01-10T05:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": 0,
+     "rainProb": 10,
+     "weatherCode": 1,
+     "gustKmh": 15,
+     "uv": 1,
+     "adjacentStorm": true
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": 0,
+     "rainProb": 10,
+     "weatherCode": 95,
+     "gustKmh": 15,
+     "uv": 1,
+     "adjacentStorm": false
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": 0,
+     "rainProb": 10,
+     "weatherCode": 1,
+     "gustKmh": 15,
+     "uv": 1,
+     "adjacentStorm": true
+    },
+    {
+     "start": "2027-01-10T08:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": 0,
+     "rainProb": 10,
+     "weatherCode": 1,
+     "gustKmh": 15,
+     "uv": 1,
+     "adjacentStorm": false
+    },
+    {
+     "start": "2027-01-10T09:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": null,
+     "rainProb": null,
+     "weatherCode": null,
+     "gustKmh": null,
+     "uv": null,
+     "adjacentStorm": false
+    }
+   ]
+  },
+  {
+   "name": "storm before the first hour still counts",
+   "weather": {
+    "utc_offset_seconds": 25200,
+    "hourly": {
+     "time": [
+      "2027-01-10T00:00",
+      "2027-01-10T01:00",
+      "2027-01-10T02:00"
+     ],
+     "apparent_temperature": [
+      29,
+      29,
+      29
+     ],
+     "precipitation": [
+      0,
+      0,
+      0
+     ],
+     "precipitation_probability": [
+      10,
+      10,
+      10
+     ],
+     "weather_code": [
+      99,
+      1,
+      1
+     ],
+     "wind_gusts_10m": [
+      15,
+      15,
+      15
+     ],
+     "uv_index": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "air": {
+    "utc_offset_seconds": 25200,
+    "hourly": {
+     "time": [
+      "2027-01-10T00:00",
+      "2027-01-10T01:00",
+      "2027-01-10T02:00"
+     ],
+     "pm2_5": [
+      20,
+      20,
+      20
+     ],
+     "ozone": [
+      60,
+      60,
+      60
+     ]
+    }
+   },
+   "expected": [
+    {
+     "start": "2027-01-10T00:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": 0,
+     "rainProb": 10,
+     "weatherCode": 1,
+     "gustKmh": 15,
+     "uv": 1,
+     "adjacentStorm": true
+    },
+    {
+     "start": "2027-01-10T01:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": 0,
+     "rainProb": 10,
+     "weatherCode": 1,
+     "gustKmh": 15,
+     "uv": 1,
+     "adjacentStorm": false
+    },
+    {
+     "start": "2027-01-10T02:00",
+     "pm25": 20,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": null,
+     "rainProb": null,
+     "weatherCode": null,
+     "gustKmh": null,
+     "uv": null,
+     "adjacentStorm": false
+    }
+   ]
+  },
+  {
+   "name": "air forecast ends early",
+   "weather": {
+    "utc_offset_seconds": 25200,
+    "hourly": {
+     "time": [
+      "2027-01-10T05:00",
+      "2027-01-10T06:00",
+      "2027-01-10T07:00"
+     ],
+     "apparent_temperature": [
+      29,
+      29,
+      29
+     ],
+     "precipitation": [
+      0,
+      0,
+      0
+     ],
+     "precipitation_probability": [
+      10,
+      10,
+      10
+     ],
+     "weather_code": [
+      1,
+      1,
+      1
+     ],
+     "wind_gusts_10m": [
+      15,
+      15,
+      15
+     ],
+     "uv_index": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "air": {
+    "utc_offset_seconds": 25200,
+    "hourly": {
+     "time": [
+      "2027-01-10T05:00",
+      "2027-01-10T06:00"
+     ],
+     "pm2_5": [
+      20,
+      null
+     ],
+     "ozone": [
+      null,
+      60
+     ]
+    }
+   },
+   "expected": [
+    {
+     "start": "2027-01-10T05:00",
+     "pm25": 20,
+     "ozone": null,
+     "apparentTemp": 29,
+     "rainMm": 0,
+     "rainProb": 10,
+     "weatherCode": 1,
+     "gustKmh": 15,
+     "uv": 1,
+     "adjacentStorm": false
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "pm25": null,
+     "ozone": 60,
+     "apparentTemp": 29,
+     "rainMm": 0,
+     "rainProb": 10,
+     "weatherCode": 1,
+     "gustKmh": 15,
+     "uv": 1,
+     "adjacentStorm": false
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "pm25": null,
+     "ozone": null,
+     "apparentTemp": 29,
+     "rainMm": null,
+     "rainProb": null,
+     "weatherCode": null,
+     "gustKmh": null,
+     "uv": null,
+     "adjacentStorm": false
     }
    ]
   }

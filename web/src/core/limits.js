@@ -25,3 +25,8 @@ export function limitsFor(profile) {
   if (!Object.hasOwn(LIMITS_BY_PROFILE, profile)) throw new Error(`Unknown profile: ${profile}`);
   return LIMITS_BY_PROFILE[profile];
 }
+
+export function limitsWith({ profile, pm25Limits }) {
+  const limits = limitsFor(profile);
+  return pm25Limits ? { ...limits, pm25: pm25Limits } : limits;
+}

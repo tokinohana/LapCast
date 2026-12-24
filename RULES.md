@@ -43,6 +43,8 @@ Open-Meteo's `us_aqi` averages particulates over the previous 24 hours. That smo
 
 Valid only if all are true: PM2.5 is present, distance is 10 km or less, age is 2 hours or less.
 
+A reading dated more than 10 minutes in the future is not valid: its clock is wrong, so its age is unknown. The same goes for a reading time without a time zone.
+
 ### Choosing the station
 1. Try the user's saved station IDs in order. The first valid one wins.
 2. If none is valid, try WAQI's nearest station.

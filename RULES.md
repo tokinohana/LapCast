@@ -68,6 +68,8 @@ WAQI reports PM2.5 as an AQI number, not µg/m³. Convert it back by linear inte
 | 201-300 | 125.5-225.4 |
 | 301-500 | 225.5-325.4 |
 
+An AQI above 500 is treated as 500 (325.4 µg/m³).
+
 **Unverified:** WAQI may still use the older 2012 edges. The 35.5 and 55.5 edges are the same in both versions, so Standard verdicts are unaffected. The Sensitive 9.1 edge could be.
 
 ## 5. Correcting the forecast

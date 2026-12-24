@@ -380,6 +380,386 @@
     "verdict": "GO",
     "reason": null
    }
+  },
+  {
+   "name": "ozone at skip",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 169,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "SKIP",
+    "reason": "ozone"
+   }
+  },
+  {
+   "name": "heat at caution",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 32,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "CAUTION",
+    "reason": "apparentTemp"
+   }
+  },
+  {
+   "name": "rain at caution",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0.5,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "CAUTION",
+    "reason": "rainMm"
+   }
+  },
+  {
+   "name": "gusts at caution",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 40,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "CAUTION",
+    "reason": "gustKmh"
+   }
+  },
+  {
+   "name": "uv at caution",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 8
+   },
+   "expected": {
+    "verdict": "CAUTION",
+    "reason": "uv"
+   }
+  },
+  {
+   "name": "sensitive pm at caution",
+   "profile": "sensitive",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 9.1,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "CAUTION",
+    "reason": "pm25"
+   }
+  },
+  {
+   "name": "sensitive pm at skip",
+   "profile": "sensitive",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 35.5,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "SKIP",
+    "reason": "pm25"
+   }
+  },
+  {
+   "name": "sensitive ozone at caution",
+   "profile": "sensitive",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 5,
+    "ozone": 108,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "CAUTION",
+    "reason": "ozone"
+   }
+  },
+  {
+   "name": "sensitive ozone at skip",
+   "profile": "sensitive",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 5,
+    "ozone": 139,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "SKIP",
+    "reason": "ozone"
+   }
+  },
+  {
+   "name": "storm code 96",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 96,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "SKIP",
+    "reason": "thunderstorm"
+   }
+  },
+  {
+   "name": "storm code 99",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 99,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "SKIP",
+    "reason": "thunderstorm"
+   }
+  },
+  {
+   "name": "everything just below caution",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 35.4,
+    "ozone": 138,
+    "apparentTemp": 31.9,
+    "rainMm": 0.4,
+    "rainProb": 79,
+    "weatherCode": 2,
+    "gustKmh": 39,
+    "uv": 7
+   },
+   "expected": {
+    "verdict": "GO",
+    "reason": null
+   }
+  },
+  {
+   "name": "sensitive everything just below caution",
+   "profile": "sensitive",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 9.0,
+    "ozone": 107,
+    "apparentTemp": 31.9,
+    "rainMm": 0.4,
+    "rainProb": 79,
+    "weatherCode": 2,
+    "gustKmh": 39,
+    "uv": 7
+   },
+   "expected": {
+    "verdict": "GO",
+    "reason": null
+   }
+  },
+  {
+   "name": "everything just below skip",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 55.4,
+    "ozone": 168,
+    "apparentTemp": 38.9,
+    "rainMm": 7.5,
+    "rainProb": 100,
+    "weatherCode": 2,
+    "gustKmh": 59,
+    "uv": 13
+   },
+   "expected": {
+    "verdict": "CAUTION",
+    "reason": "pm25"
+   }
+  },
+  {
+   "name": "sensitive everything just below skip",
+   "profile": "sensitive",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 35.4,
+    "ozone": 138,
+    "apparentTemp": 38.9,
+    "rainMm": 7.5,
+    "rainProb": 100,
+    "weatherCode": 2,
+    "gustKmh": 59,
+    "uv": 13
+   },
+   "expected": {
+    "verdict": "CAUTION",
+    "reason": "pm25"
+   }
+  },
+  {
+   "name": "missing heat is not go",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": null,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "NO_DATA",
+    "reason": "missing"
+   }
+  },
+  {
+   "name": "missing rain is not go",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": null,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "NO_DATA",
+    "reason": "missing"
+   }
+  },
+  {
+   "name": "missing weather code is not go",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": null,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "NO_DATA",
+    "reason": "missing"
+   }
+  },
+  {
+   "name": "missing ozone, gusts and rain probability ok",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": null,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": null,
+    "weatherCode": 2,
+    "gustKmh": null,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "GO",
+    "reason": null
+   }
+  },
+  {
+   "name": "storm next hour does not hide missing weather code",
+   "profile": "standard",
+   "adjacentStorm": true,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": null,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "NO_DATA",
+    "reason": "missing"
+   }
   }
  ],
  "aqi_to_pm25": [
@@ -422,6 +802,22 @@
   {
    "aqi": 300,
    "pm25": 225.4
+  },
+  {
+   "aqi": 201,
+   "pm25": 125.5
+  },
+  {
+   "aqi": 301,
+   "pm25": 225.5
+  },
+  {
+   "aqi": 500,
+   "pm25": 325.4
+  },
+  {
+   "aqi": 600,
+   "pm25": 325.4
   }
  ],
  "correction": [
@@ -471,6 +867,14 @@
    "modelNow": 4,
    "model": 10,
    "hoursAhead": 6,
+   "expected": 10
+  },
+  {
+   "name": "model exactly 5 is corrected",
+   "station": 10,
+   "modelNow": 5,
+   "model": 5,
+   "hoursAhead": 0,
    "expected": 10
   }
  ],

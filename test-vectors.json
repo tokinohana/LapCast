@@ -3468,5 +3468,192 @@
     }
    ]
   }
+ ],
+ "next_window": [
+  {
+   "name": "earliest go",
+   "now": "2027-01-10T05:40",
+   "windows": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 0.4
+     },
+     "reason": null
+    },
+    {
+     "date": "2027-01-11",
+     "best": {
+      "start": "2027-01-11T05:00",
+      "end": "2027-01-11T06:00",
+      "verdict": "GO",
+      "penalty": 0.4
+     },
+     "reason": null
+    }
+   ],
+   "expected": {
+    "window": {
+     "start": "2027-01-10T06:00",
+     "end": "2027-01-10T07:00",
+     "verdict": "GO",
+     "penalty": 0.4
+    },
+    "reason": null
+   }
+  },
+  {
+   "name": "go tomorrow beats caution today",
+   "now": "2027-01-10T05:40",
+   "windows": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "CAUTION",
+      "penalty": 0.4
+     },
+     "reason": null
+    },
+    {
+     "date": "2027-01-11",
+     "best": {
+      "start": "2027-01-11T05:00",
+      "end": "2027-01-11T06:00",
+      "verdict": "GO",
+      "penalty": 0.4
+     },
+     "reason": null
+    }
+   ],
+   "expected": {
+    "window": {
+     "start": "2027-01-11T05:00",
+     "end": "2027-01-11T06:00",
+     "verdict": "GO",
+     "penalty": 0.4
+    },
+    "reason": null
+   }
+  },
+  {
+   "name": "earliest caution when no day is go",
+   "now": "2027-01-10T05:40",
+   "windows": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "noGoodWindow"
+    },
+    {
+     "date": "2027-01-11",
+     "best": {
+      "start": "2027-01-11T06:00",
+      "end": "2027-01-11T07:00",
+      "verdict": "CAUTION",
+      "penalty": 0.4
+     },
+     "reason": null
+    },
+    {
+     "date": "2027-01-12",
+     "best": {
+      "start": "2027-01-12T05:00",
+      "end": "2027-01-12T06:00",
+      "verdict": "CAUTION",
+      "penalty": 0.4
+     },
+     "reason": null
+    }
+   ],
+   "expected": {
+    "window": {
+     "start": "2027-01-11T06:00",
+     "end": "2027-01-11T07:00",
+     "verdict": "CAUTION",
+     "penalty": 0.4
+    },
+    "reason": null
+   }
+  },
+  {
+   "name": "a window that has started does not count",
+   "now": "2027-01-10T05:40",
+   "windows": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T05:00",
+      "end": "2027-01-10T06:00",
+      "verdict": "GO",
+      "penalty": 0.4
+     },
+     "reason": null
+    },
+    {
+     "date": "2027-01-11",
+     "best": {
+      "start": "2027-01-11T06:00",
+      "end": "2027-01-11T07:00",
+      "verdict": "CAUTION",
+      "penalty": 0.4
+     },
+     "reason": null
+    }
+   ],
+   "expected": {
+    "window": {
+     "start": "2027-01-11T06:00",
+     "end": "2027-01-11T07:00",
+     "verdict": "CAUTION",
+     "penalty": 0.4
+    },
+    "reason": null
+   }
+  },
+  {
+   "name": "no good window",
+   "now": "2027-01-10T05:40",
+   "windows": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "noWindow"
+    },
+    {
+     "date": "2027-01-11",
+     "best": null,
+     "reason": "noGoodWindow"
+    }
+   ],
+   "expected": {
+    "window": null,
+    "reason": "noGoodWindow"
+   }
+  },
+  {
+   "name": "a gap may hide a window",
+   "now": "2027-01-10T05:40",
+   "windows": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "noGoodWindow"
+    },
+    {
+     "date": "2027-01-11",
+     "best": null,
+     "reason": "missing"
+    }
+   ],
+   "expected": {
+    "window": null,
+    "reason": "missing"
+   }
+  }
  ]
 }

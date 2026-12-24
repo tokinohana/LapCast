@@ -6,6 +6,8 @@ const SETTINGS_KEY = "lapcast.settings.v1";
 const isSnapshot = (value) =>
   typeof value?.fetchedAt === "string" &&
   typeof value.now?.verdict === "string" &&
+  typeof value.utcOffsetSeconds === "number" &&
+  typeof value.basis?.runMinutes === "number" &&
   Array.isArray(value.hours) &&
   Array.isArray(value.windows);
 

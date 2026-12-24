@@ -76,3 +76,15 @@ export function bestWindows({ now, runMinutes, allowedRanges, pm25SkipLimit, day
 
   return Array.from({ length: days }, (_, index) => bestOfDay(today + index * DAY));
 }
+
+export function nextWindow(windows, now) {
+  const upcoming = windows
+    .map(({ best }) => best)
+    .filter((best) => best !== null && toMinutes(best.start) >= toMinutes(now));
+  const window =
+    upcoming.find(({ verdict }) => verdict === "GO") ??
+    upcoming.find(({ verdict }) => verdict === "CAUTION");
+  if (window) return { window, reason: null };
+  const mayBeHidden = windows.some(({ reason }) => reason === "missing");
+  return { window: null, reason: mayBeHidden ? "missing" : "noGoodWindow" };
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bestWindows } from "../src/core/windows.js";
+import { bestWindows, nextWindow } from "../src/core/windows.js";
 import { assertClose, loadVectors } from "./vectors.js";
 
 const withoutPenalty = ({ date, best, reason }) => ({
@@ -16,6 +16,12 @@ for (const { name, expected, ...input } of loadVectors("windows")) {
     expected.forEach(({ best }, day) => {
       if (best) assertClose(actual[day].best.penalty, best.penalty);
     });
+  });
+}
+
+for (const { name, now, windows, expected } of loadVectors("next_window")) {
+  test(`next_window: ${name}`, () => {
+    assert.deepEqual(nextWindow(windows, now), expected);
   });
 }
 

@@ -1,0 +1,108 @@
+import { runFactors } from "./core/run-factors.js";
+import { isExpired } from "./core/status.js";
+import { placeTime, toLocalTime, toMinutes } from "./core/time.js";
+import { nextWindow } from "./core/windows.js";
+import {
+  clockOf,
+  dayLabel,
+  factorValue,
+  formatNumber,
+  NO_DATA_TEXT,
+  stationLine,
+  stationName,
+} from "./format.js";
+import { WORDS } from "./words.js";
+
+const MAIN_FACTORS = ["pm25", "apparentTemp", "rainMm"];
+const WEATHER_FACTORS = ["thunderstorm", "apparentTemp", "rainMm"];
+const ESTIMATE_DAYS = 2;
+
+function missingReason(factors) {
+  const isMissing = (name) => factors.find(({ factor }) => factor === name)?.verdict === "NO_DATA";
+  const weather = factors.length === 0 || WEATHER_FACTORS.some(isMissing);
+  const air = factors.length === 0 || isMissing("pm25");
+  if (weather && air) return "Forecast missing";
+  return weather ? "Weather forecast missing" : "PM2.5 forecast missing";
+}
+
+function limitReason({ factor, value, verdict }, limits) {
+  const { name } = WORDS.factors[factor];
+  if (factor === "thunderstorm") {
+    return verdict === "SKIP" ? `${name} during this run` : `${name} close to this run`;
+  }
+  const level = verdict === "SKIP" ? "skip" : "caution";
+  const shown = factorValue({ factor, value, verdict });
+  return `${name} ${shown}, ${level} from ${formatNumber(limits[factor][level])}`;
+}
+
+function reasonText({ now, basis }, factors) {
+  if (now.reason === null) return "No factor over its limit";
+  if (now.reason === "noStation") return "No nearby station";
+  if (now.reason === "oldForecast") return "Forecast is over 12 hours old";
+  if (now.reason === "missing") return missingReason(factors);
+  return limitReason(
+    factors.find(({ factor }) => factor === now.reason),
+    basis.limits,
+  );
+}
+
+function factorRows({ now }, factors, showVerdicts) {
+  const reason = showVerdicts ? now.reason : null;
+  const isListed = ({ factor }) => MAIN_FACTORS.includes(factor) || factor === reason;
+  const row = (result) => {
+    const isMeasured = result.factor === "pm25" && result.isCurrentHour && now.station !== null;
+    return {
+      factor: result.factor,
+      name: WORDS.factors[result.factor].name,
+      source: isMeasured ? `Measured, ${stationName(now.station)}` : "Estimate",
+      value: factorValue(result),
+      verdict: showVerdicts ? result.verdict : null,
+      isReason: result.factor === reason,
+    };
+  };
+  const rows = factors.filter(isListed).map(row);
+  return [...rows.filter(({ isReason }) => isReason), ...rows.filter(({ isReason }) => !isReason)];
+}
+
+function nextView(windows, now) {
+  const { window, reason } = nextWindow(windows, now);
+  if (window === null) {
+    const text = reason === "missing" ? NO_DATA_TEXT : "No good window";
+    return { text, shortText: text.toLowerCase(), verdict: null, confidence: null };
+  }
+  const day = dayLabel(window.start, now);
+  const daysAhead = windows.findIndex(({ best }) => best === window);
+  return {
+    text: `${day} ${clockOf(window.start)} to ${clockOf(window.end)}`,
+    shortText: `${day === "Today" || day === "Tomorrow" ? day.toLowerCase() : day} ${clockOf(window.start)}`,
+    verdict: window.verdict,
+    confidence: daysAhead < ESTIMATE_DAYS ? "Estimate" : "Low confidence",
+  };
+}
+
+function updatedText(fetchedAt, now) {
+  const day = dayLabel(fetchedAt, now);
+  return day === "Today"
+    ? `Updated ${clockOf(fetchedAt)}`
+    : `Updated ${day}, ${clockOf(fetchedAt)}`;
+}
+
+export function nowView({ snapshot, settings, nowMs }) {
+  const now = placeTime(nowMs, snapshot.utcOffsetSeconds);
+  const expired = isExpired(snapshot, settings, nowMs);
+  const factors = runFactors(snapshot);
+  const { verdict, validUntil, station } = snapshot.now;
+  const runEnd = toLocalTime(toMinutes(snapshot.fetchedAt) + snapshot.basis.runMinutes);
+  const hasStartBy = verdict === "GO" || verdict === "CAUTION";
+  return {
+    isExpired: expired,
+    verdict: expired ? null : verdict,
+    startBy: hasStartBy && !expired ? `Start by ${clockOf(validUntil)}` : null,
+    reason: expired ? null : reasonText(snapshot, factors),
+    station: stationLine(station),
+    updated: updatedText(snapshot.fetchedAt, now),
+    runTitle: `This run, ${clockOf(snapshot.fetchedAt)} to ${clockOf(runEnd)}`,
+    rows: factorRows(snapshot, factors, !expired),
+    next: nextView(snapshot.windows, now),
+  };
+}

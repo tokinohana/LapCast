@@ -1,10 +1,10 @@
 import { pm25FromNow } from "./air.js";
 import { hourList } from "./hour-list.js";
 import { HOUR } from "./hours.js";
-import { limitsWith } from "./limits.js";
 import { nowVerdict } from "./now.js";
 import { parseAir, parseStation, parseWeather } from "./parse.js";
 import { chooseStation, stationReading } from "./station.js";
+import { settingsBasis } from "./status.js";
 import { placeTime, toMinutes } from "./time.js";
 import { hourVerdict } from "./verdict.js";
 import { bestWindows } from "./windows.js";
@@ -43,14 +43,15 @@ export function buildSnapshot({ nowMs, place, responses, settings }) {
     .map((station) => stationReading(station, place, utcOffsetSeconds));
   const station = chooseStation(readings, now);
 
-  const limits = limitsWith(settings);
-  const { runMinutes, allowedRanges } = settings;
+  const basis = settingsBasis(settings);
+  const { limits, runMinutes, allowedRanges } = basis;
   const hours = withStation(hourList(weather, air), station, now).map(judged(limits));
 
   return {
     fetchedAt: now,
     utcOffsetSeconds,
     place,
+    basis,
     now: {
       ...nowVerdict({
         now,

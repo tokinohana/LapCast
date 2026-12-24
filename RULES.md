@@ -99,6 +99,8 @@ If the station is valid and the model's PM2.5 for the current hour is at least 5
 
    SKIP expires at refresh time plus 2 hours and has no "Start by" text. NO DATA has no expiry.
 
+   A verdict is also expired if the limits, run length or allowed hours in Settings have changed since the refresh, or if the clock reads more than 10 minutes before the refresh time. Both make the shown answer untrustworthy.
+
 **Example.** Refresh at 05:40, 60-minute run, heavy rain from 07:00. The verdict is "GO, start by 06:00". Showing "until 07:00" would be wrong: a run started at 06:30 would still be going when the rain arrives.
 
 **Why compare with the shown verdict:** it answers one question, "if I start later, does this verdict still hold?" No hour inside the run can be worse than the shown verdict, so no special case is needed.
@@ -118,6 +120,7 @@ If the station is valid and the model's PM2.5 for the current hour is at least 5
    - any window is NO DATA: show "No data", because a good window may be hidden behind the gap
    - no candidates are left: show no window for that day
 5. The penalty only ranks windows. It never changes a verdict and is never shown.
+6. The next good window is the earliest best-of-day window that is GO. If no day has one, it is the earliest that is CAUTION. Windows that have started since the refresh do not count.
 
 ## 8. Time handling
 

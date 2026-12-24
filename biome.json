@@ -1,7 +1,16 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "files": {
-    "includes": ["web/**", "scripts/**", "*.json", "!test-vectors.json", "!package-lock.json"]
+    "includes": [
+      "web/**",
+      "scripts/**",
+      "*.json",
+      "!test-vectors.json",
+      "!package-lock.json",
+      "!web/src/tokens.css",
+      "!web/src/words.js",
+      "!web/src/icons.js"
+    ]
   },
   "formatter": { "indentStyle": "space", "lineWidth": 100 }
 }

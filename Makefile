@@ -1,4 +1,4 @@
-.PHONY: check lint test tokens format
+.PHONY: check lint test tokens tokens-write format
 
 check: lint test tokens
 
@@ -9,13 +9,11 @@ lint: node_modules/.package-lock.json
 test:
 	node --test "web/test/**/*.test.js"
 
-# Passes only while no tokens exist. Once W4.1 adds them, the generator is required.
 tokens:
-	@if [ -e design/tokens.json ]; then \
-		node scripts/generate-tokens.js --check; \
-	else \
-		echo "No design tokens yet (W4.1), nothing to compare"; \
-	fi
+	node scripts/generate-tokens.js --check
+
+tokens-write:
+	node scripts/generate-tokens.js
 
 format: node_modules/.package-lock.json
 	npx --no-install biome check --write

@@ -71,7 +71,8 @@ Made in a separate Claude Code session, alongside W0 to W3.
   *Done:* drafted 24 December 2026.
 - **D2** `design/stitch-prompts.md`: prompts for Google Stitch, one per screen.
   *Done:* drafted 24 December 2026.
-- **D3** The user runs the prompts and saves the versions they like in `design/mockups/`. Optional: W4 can start from `DESIGN.md` alone.
+- **D3** Stitch mockups in `design/mockups/`, one folder per screen: `now`, `calendar`, `factor-details`, `settings`, `widget-preview`.
+  *Done:* 24 December 2026. Where a mockup differs from `SPEC.md` or `DESIGN.md`, the documents win. The settings mockup shows a Relaxed profile, other units and a theme switch, which are not in scope.
 
 How it fits: `DESIGN.md` proposes, `design/tokens.json` decides once W4.1 exists, and `design/reference/` holds only the approved screenshots from W6.3. Mockups are a reference to look at, never code to copy.
 

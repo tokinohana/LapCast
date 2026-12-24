@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings (Desktop) | LapCast</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4F8F',
+        'light-background': '#F1F4F6',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#13212C',
+        'light-on-surface-muted': '#4B5A66',
+        'light-outline': '#7A8894',
+        'light-divider': '#D5DDE2',
+        'light-action': '#1B4F8F',
+        'light-on-action': '#FFFFFF',
+        'light-go': '#0B6657',
+        'light-on-go': '#FFFFFF',
+        'light-caution': '#F2B632',
+        'light-on-caution': '#2B1D00',
+        'light-skip': '#A82A22',
+        'light-on-skip': '#FFFFFF',
+        'light-no-data': '#53616D',
+        'light-on-no-data': '#FFFFFF',
+        'light-go-tint': '#D3ECE5',
+        'light-on-go-tint': '#07493E',
+        'light-caution-tint': '#FBE8BC',
+        'light-on-caution-tint': '#5C3D00',
+        'light-skip-tint': '#F8D9D5',
+        'light-on-skip-tint': '#84190F',
+        'light-no-data-tint': '#E4E9EC',
+        'light-on-no-data-tint': '#44525D',
+        'dark-background': '#0D151B',
+        'dark-surface': '#18232B',
+        'dark-on-surface': '#E6EDF1',
+        'dark-on-surface-muted': '#A5B3BD',
+        'dark-outline': '#73828E',
+        'dark-divider': '#2C3942',
+        'dark-action': '#9CC4F5',
+        'dark-on-action': '#0A2647',
+        'dark-go': '#0F6354',
+        'dark-on-go': '#FFFFFF',
+        'dark-caution': '#D79A1E',
+        'dark-on-caution': '#221700',
+        'dark-skip': '#97291F',
+        'dark-on-skip': '#FFFFFF',
+        'dark-no-data': '#47545F',
+        'dark-on-no-data': '#FFFFFF',
+        'dark-go-tint': '#14372F',
+        'dark-on-go-tint': '#93DDCA',
+        'dark-caution-tint': '#3D3011',
+        'dark-on-caution-tint': '#F3CC76',
+        'dark-skip-tint': '#47201C',
+        'dark-on-skip-tint': '#FFB8AF',
+        'dark-no-data-tint': '#25313A',
+        'dark-on-no-data-tint': '#ADBAC4',
+      },
+      borderRadius: {
+        'cell': '6px',
+        'control': '10px',
+        'panel': '16px',
+        'widget': '24px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch': '48px',
+        'page-max': '960px',
+      },
+      fontFamily: {
+        'verdict': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'value': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'cell': ['"Roboto"', 'sans-serif'],
+        'widget': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'verdict': ['56px', { lineHeight: '1', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline': ['24px', { lineHeight: '1.25', fontWeight: '700' }],
+        'title': ['18px', { lineHeight: '1.35', fontWeight: '700' }],
+        'value': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '1.4', fontWeight: '500' }],
+        'cell': ['12px', { lineHeight: '1.2', fontWeight: '600' }],
+        'widget-verdict-wide': ['32px', { lineHeight: '1.1', fontWeight: '800' }],
+        'widget-verdict-small': ['24px', { lineHeight: '1.1', fontWeight: '800' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'sheet-enter': '220ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-light-background flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top navigation bar (Settings selected) -->
+    <header class="bg-light-surface border-b border-light-divider w-full">
+      <div class="max-w-page-max mx-auto px-lg flex items-center justify-between min-h-[64px]">
+        <span class="font-title text-title text-light-on-surface" data-design-text-token="title">LapCast</span>
+        <nav aria-label="Primary navigation">
+          <ul class="flex items-center gap-lg">
+            <li>
+              <a href="#now" class="min-h-[64px] inline-flex items-center gap-sm px-xs text-light-on-surface-muted border-b-2 border-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 14"></polyline>
+                </svg>
+                <span class="font-label text-label" data-design-text-token="label">Now</span>
+              </a>
+            </li>
+            <li>
+              <a href="#calendar" class="min-h-[64px] inline-flex items-center gap-sm px-xs text-light-on-surface-muted border-b-2 border-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span class="font-label text-label" data-design-text-token="label">Calendar</span>
+              </a>
+            </li>
+            <li>
+              <a href="#settings" aria-current="page" class="min-h-[64px] inline-flex items-center gap-sm px-xs text-light-action border-b-2 border-light-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span class="font-label text-label" data-design-text-token="label">Settings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main desktop content -->
+    <main class="w-full max-w-page-max mx-auto p-xl flex flex-col gap-lg">
+      <h1 class="font-headline text-headline text-light-on-surface" data-design-text-token="headline">Settings</h1>
+
+      <div class="grid grid-cols-12 gap-xl items-start">
+        <!-- Left column: Location + Units and run -->
+        <div class="col-span-6 flex flex-col gap-lg">
+          <!-- Location & Station -->
+          <section aria-labelledby="section-location" class="flex flex-col gap-sm">
+            <h2 id="section-location" class="font-title text-title text-light-on-surface" data-design-text-token="title">Location</h2>
+            <ul class="bg-light-surface rounded-panel px-md divide-y divide-light-divider border border-light-divider">
+              <li class="flex items-center justify-between gap-sm min-h-touch py-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-body text-light-on-surface" data-design-text-token="body">Menteng, Jakarta</span>
+                  <span class="font-label text-label text-light-on-surface-muted" data-design-text-token="label">Run area</span>
+                </div>
+                <button type="button" class="min-h-touch px-sm inline-flex items-center font-title text-title text-light-action rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                  <span data-design-text-token="title">Change</span>
+                </button>
+              </li>
+              <li class="flex items-center justify-between gap-sm min-h-touch py-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-body text-light-on-surface" data-design-text-token="body">Nearest air station</span>
+                  <span class="font-label text-label text-light-on-surface-muted" data-design-text-token="label">World Air Quality Index Project, Nafas</span>
+                </div>
+                <span class="font-value text-value tabular-nums text-light-on-surface shrink-0" data-design-text-token="value">7 km</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Units & Run Window -->
+          <section aria-labelledby="section-units" class="flex flex-col gap-sm">
+            <h2 id="section-units" class="font-title text-title text-light-on-surface" data-design-text-token="title">Units and run</h2>
+            <ul class="bg-light-surface rounded-panel px-md divide-y divide-light-divider border border-light-divider">
+              <li class="flex items-center justify-between gap-sm min-h-touch py-sm">
+                <span class="font-body text-body text-light-on-surface" data-design-text-token="body">Run length</span>
+                <div class="inline-flex rounded-cell border border-light-divider bg-light-background p-xs gap-xs" role="radiogroup" aria-label="Run length">
+                  <button type="button" role="radio" aria-checked="false" class="px-sm py-xs rounded-cell text-light-action font-label text-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                    <span data-design-text-token="label">30 min</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="true" class="px-sm py-xs rounded-cell bg-light-action text-light-on-action font-label text-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                    <span data-design-text-token="label">60 min</span>
+                  </button>
+                </div>
+              </li>
+              <li class="flex items-center justify-between gap-sm min-h-touch py-sm">
+                <span class="font-body text-body text-light-on-surface" data-design-text-token="body">Temperature</span>
+                <div class="inline-flex rounded-cell border border-light-divider bg-light-background p-xs gap-xs" role="radiogroup" aria-label="Temperature unit">
+                  <button type="button" role="radio" aria-checked="true" class="px-sm py-xs rounded-cell bg-light-action text-light-on-action font-label text-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                    <span data-design-text-token="label">°C</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="px-sm py-xs rounded-cell text-light-action font-label text-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                    <span data-design-text-token="label">°F</span>
+                  </button>
+                </div>
+              </li>
+              <li class="flex items-center justify-between gap-sm min-h-touch py-sm">
+                <span class="font-body text-body text-light-on-surface" data-design-text-token="body">Wind speed</span>
+                <div class="inline-flex rounded-cell border border-light-divider bg-light-background p-xs gap-xs" role="radiogroup" aria-label="Wind speed unit">
+                  <button type="button" role="radio" aria-checked="true" class="px-sm py-xs rounded-cell bg-light-action text-light-on-action font-label text-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                    <span data-design-text-token="label">km/h</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="px-sm py-xs rounded-cell text-light-action font-label text-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                    <span data-design-text-token="label">mph</span>
+                  </button>
+                </div>
+              </li>
+              <li class="flex items-center justify-between gap-sm min-h-touch py-sm">
+                <span class="font-body text-body text-light-on-surface" data-design-text-token="body">Theme</span>
+                <div class="inline-flex rounded-cell border border-light-divider bg-light-background p-xs gap-xs" role="radiogroup" aria-label="Theme">
+                  <button type="button" role="radio" aria-checked="true" class="px-sm py-xs rounded-cell bg-light-action text-light-on-action font-label text-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                    <span data-design-text-token="label">Light</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="px-sm py-xs rounded-cell text-light-action font-label text-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                    <span data-design-text-token="label">Dark</span>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Right column: Verdict Thresholds + Data Sources -->
+        <div class="col-span-6 flex flex-col gap-lg">
+          <section aria-labelledby="section-thresholds" class="flex flex-col gap-sm">
+            <h2 id="section-thresholds" class="font-title text-title text-light-on-surface" data-design-text-token="title">Thresholds</h2>
+            <div class="bg-light-surface rounded-panel p-md border border-light-divider flex flex-col gap-md">
+              <div class="grid grid-cols-3 gap-xs bg-light-background p-xs rounded-control border border-light-divider" role="radiogroup" aria-label="Sensitivity preset">
+                <button type="button" role="radio" aria-checked="true" class="min-h-touch rounded-cell bg-light-action text-light-on-action flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                  <span class="font-label text-label" data-design-text-token="label">Standard</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="min-h-touch rounded-cell bg-transparent text-light-action flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                  <span class="font-label text-label" data-design-text-token="label">Sensitive</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="min-h-touch rounded-cell bg-transparent text-light-action flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                  <span class="font-label text-label" data-design-text-token="label">Relaxed</span>
+                </button>
+              </div>
+
+              <ul class="divide-y divide-light-divider">
+                <li class="flex items-center justify-between gap-sm py-sm">
+                  <span class="font-body text-body text-light-on-surface" data-design-text-token="body">PM2.5 caution from</span>
+                  <span class="font-value text-value tabular-nums text-light-on-surface shrink-0" data-design-text-token="value">35.5 µg/m³</span>
+                </li>
+                <li class="flex items-center justify-between gap-sm py-sm">
+                  <span class="font-body text-body text-light-on-surface" data-design-text-token="body">Feels like caution from</span>
+                  <span class="font-value text-value tabular-nums text-light-on-surface shrink-0" data-design-text-token="value">32 °C</span>
+                </li>
+                <li class="flex items-center justify-between gap-sm pt-sm">
+                  <span class="font-body text-body text-light-on-surface" data-design-text-token="body">Rain skip from</span>
+                  <span class="font-value text-value tabular-nums text-light-on-surface shrink-0" data-design-text-token="value">7.6 mm</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section aria-labelledby="section-sources" class="flex flex-col gap-xs">
+            <h2 id="section-sources" class="font-title text-title text-light-on-surface" data-design-text-token="title">Data sources</h2>
+            <p class="font-label text-label text-light-on-surface-muted" data-design-text-token="label">Weather and ozone forecast: Open-Meteo and CAMS.</p>
+            <p class="font-label text-label text-light-on-surface-muted" data-design-text-token="label">PM2.5 station measurements: World Air Quality Index Project, Nafas.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Now — SKIP (Desktop) | LapCast</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4F8F',
+        'light-background': '#F1F4F6',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#13212C',
+        'light-on-surface-muted': '#4B5A66',
+        'light-outline': '#7A8894',
+        'light-divider': '#D5DDE2',
+        'light-action': '#1B4F8F',
+        'light-on-action': '#FFFFFF',
+        'light-go': '#0B6657',
+        'light-on-go': '#FFFFFF',
+        'light-caution': '#F2B632',
+        'light-on-caution': '#2B1D00',
+        'light-skip': '#A82A22',
+        'light-on-skip': '#FFFFFF',
+        'light-no-data': '#53616D',
+        'light-on-no-data': '#FFFFFF',
+        'light-go-tint': '#D3ECE5',
+        'light-on-go-tint': '#07493E',
+        'light-caution-tint': '#FBE8BC',
+        'light-on-caution-tint': '#5C3D00',
+        'light-skip-tint': '#F8D9D5',
+        'light-on-skip-tint': '#84190F',
+        'light-no-data-tint': '#E4E9EC',
+        'light-on-no-data-tint': '#44525D',
+        'dark-background': '#0D151B',
+        'dark-surface': '#18232B',
+        'dark-on-surface': '#E6EDF1',
+        'dark-on-surface-muted': '#A5B3BD',
+        'dark-outline': '#73828E',
+        'dark-divider': '#2C3942',
+        'dark-action': '#9CC4F5',
+        'dark-on-action': '#0A2647',
+        'dark-go': '#0F6354',
+        'dark-on-go': '#FFFFFF',
+        'dark-caution': '#D79A1E',
+        'dark-on-caution': '#221700',
+        'dark-skip': '#97291F',
+        'dark-on-skip': '#FFFFFF',
+        'dark-no-data': '#47545F',
+        'dark-on-no-data': '#FFFFFF',
+        'dark-go-tint': '#14372F',
+        'dark-on-go-tint': '#93DDCA',
+        'dark-caution-tint': '#3D3011',
+        'dark-on-caution-tint': '#F3CC76',
+        'dark-skip-tint': '#47201C',
+        'dark-on-skip-tint': '#FFB8AF',
+        'dark-no-data-tint': '#25313A',
+        'dark-on-no-data-tint': '#ADBAC4',
+      },
+      borderRadius: {
+        'cell': '6px',
+        'control': '10px',
+        'panel': '16px',
+        'widget': '24px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch': '48px',
+        'page-max': '960px',
+      },
+      fontFamily: {
+        'verdict': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'value': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'cell': ['"Roboto"', 'sans-serif'],
+        'widget': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'verdict': ['56px', { lineHeight: '1', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline': ['24px', { lineHeight: '1.25', fontWeight: '700' }],
+        'title': ['18px', { lineHeight: '1.35', fontWeight: '700' }],
+        'value': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '1.4', fontWeight: '500' }],
+        'cell': ['12px', { lineHeight: '1.2', fontWeight: '600' }],
+        'widget-verdict-wide': ['32px', { lineHeight: '1.1', fontWeight: '800' }],
+        'widget-verdict-small': ['24px', { lineHeight: '1.1', fontWeight: '800' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'sheet-enter': '220ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-light-background flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top navigation bar -->
+    <header class="bg-light-surface border-b border-light-divider w-full">
+      <div class="max-w-page-max mx-auto px-lg flex items-center justify-between min-h-[64px]">
+        <span class="font-title text-title text-light-on-surface" data-design-text-token="title">LapCast</span>
+        <nav aria-label="Primary navigation">
+          <ul class="flex items-center gap-lg">
+            <li>
+              <a href="#now" aria-current="page" class="min-h-[64px] inline-flex items-center gap-sm px-xs text-light-action border-b-2 border-light-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 14"></polyline>
+                </svg>
+                <span class="font-label text-label" data-design-text-token="label">Now</span>
+              </a>
+            </li>
+            <li>
+              <a href="#calendar" class="min-h-[64px] inline-flex items-center gap-sm px-xs text-light-on-surface-muted border-b-2 border-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span class="font-label text-label" data-design-text-token="label">Calendar</span>
+              </a>
+            </li>
+            <li>
+              <a href="#settings" class="min-h-[64px] inline-flex items-center gap-sm px-xs text-light-on-surface-muted border-b-2 border-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span class="font-label text-label" data-design-text-token="label">Settings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main desktop content -->
+    <main class="w-full max-w-page-max mx-auto p-xl grid grid-cols-12 gap-xl items-start">
+      <!-- Left column: Verdict panel + Refresh button -->
+      <div class="col-span-5 flex flex-col gap-lg">
+        <section aria-label="Current running verdict">
+          <article data-component-id="verdict-panel-skip" data-component-type="card" data-component-variant="filled" class="bg-light-skip text-light-on-skip rounded-panel p-lg flex flex-col items-start gap-sm">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
+              <line x1="15" y1="9" x2="9" y2="15"></line>
+              <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+            <h1 class="font-verdict text-verdict tracking-tight" data-design-text-token="verdict">SKIP</h1>
+            <p class="font-body text-body tabular-nums" data-design-text-token="body">Rain 8.2 mm, skip from 7.6</p>
+            <div class="pt-xs flex flex-col gap-xs">
+              <span class="font-label text-label tabular-nums" data-design-text-token="label">Menteng, 7 km</span>
+              <span class="font-label text-label tabular-nums" data-design-text-token="label">Updated 05:40</span>
+            </div>
+          </article>
+        </section>
+
+        <section aria-label="Refresh conditions">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-touch px-md bg-light-action text-light-on-action rounded-control font-title text-title transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+            <span data-design-text-token="title">Refresh</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- Right column: Factor list + Next good window -->
+      <div class="col-span-7 flex flex-col gap-xl">
+        <section aria-labelledby="this-run-heading" class="flex flex-col gap-sm">
+          <h2 id="this-run-heading" class="font-title text-title text-light-on-surface tabular-nums" data-design-text-token="title">This run, 05:40 to 06:40</h2>
+          <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-light-divider border-t border-b border-light-divider">
+            <!-- Rain (top, bold) -->
+            <li class="flex items-center justify-between gap-sm min-h-[56px] py-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <svg class="w-6 h-6 shrink-0 text-light-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-body font-bold text-light-on-surface" data-design-text-token="body">Rain</span>
+                  <span class="font-label text-label text-light-on-surface-muted" data-design-text-token="label">Estimate</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-md shrink-0">
+                <span class="font-value text-value font-bold tabular-nums text-light-on-surface" data-design-text-token="value">8.2 mm</span>
+                <span class="inline-flex items-center gap-xs font-label text-label font-bold text-light-skip" data-design-text-token="label">
+                  <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                  </svg>
+                  <span>SKIP</span>
+                </span>
+              </div>
+            </li>
+
+            <!-- PM2.5 -->
+            <li class="flex items-center justify-between gap-sm min-h-[56px] py-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <svg class="w-6 h-6 shrink-0 text-light-on-surface-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-body text-light-on-surface" data-design-text-token="body">PM2.5</span>
+                  <span class="font-label text-label text-light-on-surface-muted" data-design-text-token="label">Measured, Menteng</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-md shrink-0">
+                <span class="font-value text-value tabular-nums text-light-on-surface" data-design-text-token="value">28.4 µg/m³</span>
+                <span class="inline-flex items-center gap-xs font-label text-label text-light-go" data-design-text-token="label">
+                  <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M8.5 12.5l2.5 2.5 4.5-5"></path>
+                  </svg>
+                  <span>GO</span>
+                </span>
+              </div>
+            </li>
+
+            <!-- Feels like -->
+            <li class="flex items-center justify-between gap-sm min-h-[56px] py-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <svg class="w-6 h-6 shrink-0 text-light-on-surface-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                </svg>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-body text-light-on-surface" data-design-text-token="body">Feels like</span>
+                  <span class="font-label text-label text-light-on-surface-muted" data-design-text-token="label">Estimate</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-md shrink-0">
+                <span class="font-value text-value tabular-nums text-light-on-surface" data-design-text-token="value">29 °C</span>
+                <span class="inline-flex items-center gap-xs font-label text-label text-light-go" data-design-text-token="label">
+                  <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M8.5 12.5l2.5 2.5 4.5-5"></path>
+                  </svg>
+                  <span>GO</span>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="next-window-heading" class="flex flex-col gap-sm">
+          <h2 id="next-window-heading" class="font-title text-title text-light-on-surface" data-design-text-token="title">Next good window</h2>
+          <a href="#calendar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-sm min-h-touch py-xs text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-action">
+            <span class="font-value text-value tabular-nums text-light-on-surface" data-design-text-token="value">Tomorrow 05:00 to 06:00</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-cell bg-light-go-tint text-light-on-go-tint font-label text-label shrink-0" data-design-text-token="label">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M8.5 12.5l2.5 2.5 4.5-5"></path>
+              </svg>
+              <span>Likely good</span>
+            </span>
+          </a>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,39 @@
+import { normaliseSettings } from "./core/settings.js";
+
+const SNAPSHOT_KEY = "lapcast.snapshot.v1";
+const SETTINGS_KEY = "lapcast.settings.v1";
+
+const isSnapshot = (value) =>
+  typeof value?.fetchedAt === "string" &&
+  typeof value.now?.verdict === "string" &&
+  Array.isArray(value.hours) &&
+  Array.isArray(value.windows);
+
+// Takes a getter, because a browser that blocks storage throws on reading `localStorage` itself.
+export function createStorage(getStore = () => globalThis.localStorage) {
+  const read = (key) => {
+    try {
+      return JSON.parse(getStore().getItem(key));
+    } catch {
+      return null;
+    }
+  };
+  const write = (key, value) => {
+    try {
+      getStore().setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  return {
+    loadSnapshot: () => {
+      const saved = read(SNAPSHOT_KEY);
+      return isSnapshot(saved) ? saved : null;
+    },
+    saveSnapshot: (snapshot) => write(SNAPSHOT_KEY, snapshot),
+    loadSettings: () => normaliseSettings(read(SETTINGS_KEY)),
+    saveSettings: (settings) => write(SETTINGS_KEY, normaliseSettings(settings)),
+  };
+}

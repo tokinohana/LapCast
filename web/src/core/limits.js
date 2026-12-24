@@ -8,7 +8,7 @@ const WEATHER_LIMITS = {
   uv: { caution: 8, skip: NEVER },
 };
 
-const LIMITS_BY_PROFILE = {
+export const LIMITS_BY_PROFILE = {
   standard: {
     pm25: { caution: 35.5, skip: 55.5 },
     ozone: { caution: 139, skip: 169 },

@@ -34,6 +34,7 @@ Deliberately left out: a backend, web frameworks, dependency injection framework
 
     test-vectors.json      Shared. Both cores must pass it.
     fixtures/              Shared. Saved API responses.
+    DESIGN.md              Design system, from the design draft (PLAN.md section D)
     design/
       tokens.json          Source of truth for colours, sizes and verdict words
       icons/               SVG, one per verdict and factor
@@ -58,7 +59,8 @@ The Android app does not call the webapp. It fetches from the same APIs itself, 
 ### Webapp
     Page opens, returns to view, or refresh is tapped
       -> show the saved snapshot at once
-      -> get approximate location (5 s limit, else last saved)
+      -> get approximate location (5 s limit, else last saved;
+         10 s on the first run, when nothing is saved yet)
       -> fetch in parallel: weather, air forecast, station
       -> core computes NOW verdict and windows
       -> save snapshot, redraw
@@ -145,7 +147,7 @@ Confirmed in W0.1: all three APIs accept requests from a browser page on another
 
 | Failure | Result | Web | Android |
 |---|---|---|---|
-| No internet | Keep the old snapshot and its expiry, show "Refresh failed" | yes | yes |
+| No internet, or neither forecast can be read | Keep the old snapshot and its expiry, show "Refresh failed" | yes | yes |
 | WAQI fails, no token, or station too far | Use the model, cap at CAUTION | yes | yes |
 | Air forecast fails, station valid | NO DATA if the run reaches past the current hour | yes | yes |
 | Weather fails | NO DATA | yes | yes |

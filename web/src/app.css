@@ -12,6 +12,7 @@ html {
 body,
 h1,
 h2,
+h3,
 p,
 ul,
 ol,
@@ -126,6 +127,17 @@ nav {
   gap: var(--space-sm);
   padding: var(--space-lg);
   border-radius: var(--rounded-panel);
+}
+
+/* CAUTION is about 4.4 times as wide as its letters are high. Tied to the panel, the word
+   shrinks at very large font settings instead of breaking in two. */
+.panel {
+  container-type: inline-size;
+}
+
+.panel .type-verdict {
+  font-size: min(var(--type-size-verdict), 22cqi);
+  white-space: nowrap;
 }
 
 .panel-plain {
@@ -314,6 +326,197 @@ nav {
   margin-top: var(--space-sm);
 }
 
+/* Settings */
+
+.back {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-touch);
+  text-decoration: none;
+}
+
+.page-narrow {
+  max-width: 640px;
+}
+
+.settings,
+.settings-section,
+.field {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.settings {
+  gap: var(--space-lg);
+}
+
+.settings-section {
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-divider);
+  scroll-margin-top: 80px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  align-items: end;
+  gap: var(--space-md);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--space-touch);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--rounded-control);
+  background: var(--color-surface);
+}
+
+.input::placeholder {
+  color: var(--color-on-surface-muted);
+  opacity: 1;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--space-touch);
+}
+
+.choice input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-action);
+}
+
+.button-text {
+  justify-self: start;
+  white-space: nowrap;
+  min-width: var(--space-touch);
+  min-height: var(--space-touch);
+  padding: 0 var(--space-sm);
+  border: 0;
+  background: none;
+  color: var(--color-action);
+  cursor: pointer;
+}
+
+.stations {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.station {
+  display: flex;
+  align-items: center;
+}
+
+.note {
+  display: flex;
+  align-items: start;
+  gap: var(--space-sm);
+}
+
+.note:empty {
+  display: none;
+}
+
+.note .icon,
+.note .icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Widget preview. Only what ARCHITECTURE.md section 5 allows: rows, columns, solid
+   colours, rounded corners, system text and simple icons. One CSS pixel is one Android dp. */
+
+.preview {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--rounded-panel);
+  background: var(--color-background);
+  color: var(--color-on-surface);
+}
+
+.preview-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.previews {
+  display: grid;
+  gap: var(--space-lg);
+  margin: 0 calc(-1 * var(--space-md));
+}
+
+.widget {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--widget-height);
+  padding: 12px var(--space-md);
+  border-radius: var(--rounded-widget);
+}
+
+.widget-wide {
+  width: var(--widget-wide-width);
+}
+
+.widget-small {
+  width: var(--widget-small-width);
+}
+
+.widget-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.widget-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.widget-values {
+  flex: none;
+  text-align: right;
+}
+
+.widget-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.widget-title-small {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.widget-footer {
+  align-items: center;
+}
+
+.widget-refresh {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--space-touch);
+  height: var(--space-touch);
+}
+
 @media (min-width: 720px) {
   body {
     padding-top: 64px;
@@ -350,6 +553,10 @@ nav {
 
   .page {
     padding-top: var(--space-xl);
+  }
+
+  .previews {
+    margin: 0;
   }
 
   .columns {

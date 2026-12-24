@@ -5,6 +5,12 @@ const TIMEOUT_MS = 5_000;
 const FIRST_RUN_TIMEOUT_MS = 10_000;
 const MAX_POSITION_AGE_MS = 10 * 60_000;
 
+export const CURRENT_LOCATION = "Current location";
+const LAST_LOCATION = "Last known location";
+
+const asLastKnown = (place) =>
+  place.name === CURRENT_LOCATION ? { ...place, name: LAST_LOCATION } : place;
+
 const round = (degrees) => Math.round(degrees * 100) / 100;
 
 const requestPosition = (geolocation, timeout) =>
@@ -23,12 +29,12 @@ export async function findPlace({ geolocation, manualPlace, lastPlace }) {
     const timeout = lastPlace ? TIMEOUT_MS : FIRST_RUN_TIMEOUT_MS;
     const { coords } = await requestPosition(geolocation, timeout);
     return {
-      name: "Current location",
+      name: CURRENT_LOCATION,
       latitude: round(coords.latitude),
       longitude: round(coords.longitude),
     };
   } catch (error) {
     if (error.code === PERMISSION_DENIED) return manualPlace;
-    return lastPlace ?? manualPlace;
+    return lastPlace ? asLastKnown(lastPlace) : manualPlace;
   }
 }

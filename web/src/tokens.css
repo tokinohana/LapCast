@@ -40,6 +40,15 @@
   --widget-wide-width: 328px;
   --widget-small-width: 156px;
   --widget-height: 156px;
+  --type-size-verdict: 3.5rem;
+  --type-size-headline: 1.5rem;
+  --type-size-title: 1.125rem;
+  --type-size-value: 1.125rem;
+  --type-size-body: 1rem;
+  --type-size-label: 0.875rem;
+  --type-size-cell: 0.75rem;
+  --type-size-widget-verdict-wide: 2rem;
+  --type-size-widget-verdict-small: 1.5rem;
   --motion-state-change: 120ms ease-out;
   --motion-sheet-enter: 220ms cubic-bezier(0.2, 0, 0, 1);
   --motion-sheet-exit: 150ms cubic-bezier(0.3, 0, 1, 1);

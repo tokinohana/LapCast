@@ -86,6 +86,7 @@ test("the factor behind the verdict comes first, with its limit", () => {
   assert.equal(view.verdict, "SKIP");
   assert.equal(view.startBy, null);
   assert.equal(view.reason, "Rain 8.2 mm, skip from 7.6");
+  assert.equal(view.shortReason, "Rain 8.2 mm");
   assert.deepEqual([view.rows[0].name, view.rows[0].isReason], ["Rain", true]);
   assert.equal(view.rows.length, 3);
 });
@@ -176,4 +177,10 @@ test("data is fresh for under 10 minutes, and only with the same settings", () =
 test("a snapshot survives being saved without expiring", () => {
   const saved = JSON.parse(JSON.stringify(snapshotOf()));
   assert.equal(isExpired(saved, DEFAULT_SETTINGS, NOW_MS), false);
+});
+
+test("a place other than the current location is named", () => {
+  assert.equal(viewOf().place, "For Monas");
+  const here = { ...snapshotOf(), place: { ...MONAS, name: "Current location" } };
+  assert.equal(nowView({ snapshot: here, settings: DEFAULT_SETTINGS, nowMs: NOW_MS }).place, null);
 });

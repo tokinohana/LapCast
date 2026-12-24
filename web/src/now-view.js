@@ -11,6 +11,7 @@ import {
   stationLine,
   stationName,
 } from "./format.js";
+import { CURRENT_LOCATION } from "./location.js";
 import { WORDS } from "./words.js";
 
 const MAIN_FACTORS = ["pm25", "apparentTemp", "rainMm"];
@@ -31,18 +32,19 @@ function limitReason({ factor, value, verdict }, limits) {
     return verdict === "SKIP" ? `${name} during this run` : `${name} close to this run`;
   }
   const level = verdict === "SKIP" ? "skip" : "caution";
-  const shown = factorValue({ factor, value, verdict });
-  return `${name} ${shown}, ${level} from ${formatNumber(limits[factor][level])}`;
+  const shown = `${name} ${factorValue({ factor, value, verdict })}`;
+  return limits ? `${shown}, ${level} from ${formatNumber(limits[factor][level])}` : shown;
 }
 
-function reasonText({ now, basis }, factors) {
+// Without limits the text is short enough for a widget.
+function reasonText(now, factors, limits) {
   if (now.reason === null) return "No factor over its limit";
   if (now.reason === "noStation") return "No nearby station";
   if (now.reason === "oldForecast") return "Forecast is over 12 hours old";
   if (now.reason === "missing") return missingReason(factors);
   return limitReason(
     factors.find(({ factor }) => factor === now.reason),
-    basis.limits,
+    limits,
   );
 }
 
@@ -98,8 +100,10 @@ export function nowView({ snapshot, settings, nowMs }) {
     isExpired: expired,
     verdict: expired ? null : verdict,
     startBy: hasStartBy && !expired ? `Start by ${clockOf(validUntil)}` : null,
-    reason: expired ? null : reasonText(snapshot, factors),
+    reason: expired ? null : reasonText(snapshot.now, factors, snapshot.basis.limits),
+    shortReason: expired ? null : reasonText(snapshot.now, factors, null),
     station: stationLine(station),
+    place: snapshot.place.name === CURRENT_LOCATION ? null : `For ${snapshot.place.name}`,
     updated: updatedText(snapshot.fetchedAt, now),
     runTitle: `This run, ${clockOf(snapshot.fetchedAt)} to ${clockOf(runEnd)}`,
     rows: factorRows(snapshot, factors, !expired),

@@ -1,5 +1,5 @@
 import { HOUR, hourLookup, hourStartsBetween, isWorse, worstOf } from "./hours.js";
-import { toLocalTime, toMinutes } from "./time.js";
+import { clockToMinutes, toLocalTime, toMinutes } from "./time.js";
 
 const DAY = 24 * HOUR;
 const COMFORTABLE_TEMP = 24;
@@ -10,11 +10,6 @@ const RAIN_SPAN = 7.6;
 const PENALTY_NOISE = 1e-9;
 
 const dateOf = (minutes) => toLocalTime(minutes).slice(0, "YYYY-MM-DD".length);
-
-function clockToMinutes(clock) {
-  const [hours, minutes] = clock.split(":").map(Number);
-  return hours * HOUR + minutes;
-}
 
 const hourPenalty = ({ pm25, apparentTemp, rainMm }, pm25SkipLimit) =>
   pm25 / pm25SkipLimit +

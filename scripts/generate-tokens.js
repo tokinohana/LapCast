@@ -32,6 +32,7 @@ function tokensCss({ colors, typography, rounded, spacing, widget, motion }) {
     ...declarations("rounded", rounded, px),
     ...declarations("space", spacing, px),
     ...declarations("widget", widget, px),
+    ...declarations("type-size", typography, ({ size }) => `${size / REM_PX}rem`),
     ...declarations("motion", motion, ({ durationMs, easing }) => `${durationMs}ms ${easing}`),
   ];
   const darkRoot = rule(":root", ["color-scheme: dark;", ...color("dark")]);

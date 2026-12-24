@@ -22,7 +22,7 @@ function plainPanel(title, detail) {
   );
 }
 
-function verdictPanel({ verdict, startBy, reason, station, updated }) {
+function verdictPanel({ verdict, startBy, reason, station, place, updated }) {
   return el(
     "section",
     { class: `panel solid-${verdictClass(verdict)}`, "aria-label": "Verdict" },
@@ -31,6 +31,7 @@ function verdictPanel({ verdict, startBy, reason, station, updated }) {
     startBy && el("p", { class: "type-headline" }, startBy),
     el("p", { class: "type-body" }, reason),
     el("p", { class: "type-label" }, station),
+    place && el("p", { class: "type-label" }, place),
     el("p", { class: "type-label" }, updated),
   );
 }
@@ -171,7 +172,7 @@ function refreshUnlessFresh() {
   const snapshot = storage.loadSnapshot() ?? memorySnapshot;
   const fresh = snapshot !== null && isFresh(snapshot, storage.loadSettings(), Date.now());
   render();
-  if (!fresh) runRefresh();
+  if (!fresh || storage.isRefreshDue()) runRefresh();
 }
 
 renderNav("Now");

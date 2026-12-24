@@ -9,7 +9,7 @@ export function el(tag, { class: className, on = {}, ...attributes } = {}, ...ch
     else if (value !== false && value !== null) element.setAttribute(name, value);
   }
   for (const [event, listener] of Object.entries(on)) element.addEventListener(event, listener);
-  element.append(...children.filter((child) => child !== null));
+  element.append(...children.filter((child) => child !== null && child !== false));
   return element;
 }
 

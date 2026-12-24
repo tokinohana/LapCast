@@ -203,7 +203,7 @@ test("location timing out uses the last saved place, not the manual one", async 
   const { status, snapshot } = await run({ geolocation: TIMED_OUT });
   assert.equal(status, "updated");
   assert.equal(first.place.name, "Current location");
-  assert.deepEqual(snapshot.place, first.place);
+  assert.deepEqual(snapshot.place, { ...first.place, name: "Last known location" });
 });
 
 for (const [name, geolocation] of Object.entries({ denied: DENIED, "not supported": undefined })) {

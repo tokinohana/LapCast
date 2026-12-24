@@ -16,3 +16,8 @@ export function zonedToEpochMs(zonedTime) {
   const epochMs = Date.parse(zonedTime);
   return Number.isNaN(epochMs) ? null : epochMs;
 }
+
+export function clockToMinutes(clock) {
+  const [hours, minutes] = clock.split(":").map(Number);
+  return hours * 60 + minutes;
+}

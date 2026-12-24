@@ -38,8 +38,11 @@ Deliberately left out: a backend, web frameworks, dependency injection framework
     design/
       tokens.json          Source of truth for colours, sizes and verdict words
       icons/               SVG, one per verdict and factor
+      mockups/             Stitch mockups, one folder per screen. To look at, not to copy
       reference/           Approved screenshots, made in W6.3
+    scripts/               Generates tokens.css, words.js and icons.js from design/
     web/
+      *.html               One page per screen: index (Now), settings, widget-preview
       src/core/            Rules, windows, correction, API parsing. Pure functions.
       src/                 Screens, location, network, storage
       test/

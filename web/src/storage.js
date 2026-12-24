@@ -2,6 +2,7 @@ import { normaliseSettings } from "./core/settings.js";
 
 const SNAPSHOT_KEY = "lapcast.snapshot.v1";
 const SETTINGS_KEY = "lapcast.settings.v1";
+const REFRESH_DUE_KEY = "lapcast.refresh-due.v1";
 
 const isSnapshot = (value) =>
   typeof value?.fetchedAt === "string" &&
@@ -34,8 +35,16 @@ export function createStorage(getStore = () => globalThis.localStorage) {
       const saved = read(SNAPSHOT_KEY);
       return isSnapshot(saved) ? saved : null;
     },
-    saveSnapshot: (snapshot) => write(SNAPSHOT_KEY, snapshot),
+    saveSnapshot: (snapshot) => {
+      write(REFRESH_DUE_KEY, false);
+      return write(SNAPSHOT_KEY, snapshot);
+    },
     loadSettings: () => normaliseSettings(read(SETTINGS_KEY)),
-    saveSettings: (settings) => write(SETTINGS_KEY, normaliseSettings(settings)),
+    // A new token, station or place only shows after a refresh, however fresh the data is.
+    saveSettings: (settings) => {
+      write(REFRESH_DUE_KEY, true);
+      return write(SETTINGS_KEY, normaliseSettings(settings));
+    },
+    isRefreshDue: () => read(REFRESH_DUE_KEY) === true,
   };
 }

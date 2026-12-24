@@ -31,3 +31,12 @@ export function correctPm25({ station, modelNow, model, hoursAhead }) {
   const ratio = clamp(station / modelNow, MIN_RATIO, MAX_RATIO);
   return model * (1 + (ratio - 1) * 0.5 ** (hoursAhead / HALF_LIFE_HOURS));
 }
+
+export function pm25FromNow({ station, model }) {
+  const modelNow = model[0];
+  return model.map((modelHour, hoursAhead) =>
+    hoursAhead === 0 && !isMissing(station)
+      ? station
+      : correctPm25({ station, modelNow, model: modelHour, hoursAhead }),
+  );
+}

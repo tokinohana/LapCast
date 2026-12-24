@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { aqiToPm25, correctPm25 } from "../src/core/air.js";
+import { aqiToPm25, correctPm25, pm25FromNow } from "../src/core/air.js";
 import { assertClose, loadVectors } from "./vectors.js";
 
 for (const { aqi, pm25 } of loadVectors("aqi_to_pm25")) {
@@ -12,6 +12,17 @@ for (const { aqi, pm25 } of loadVectors("aqi_to_pm25")) {
 for (const { name, station, modelNow, model, hoursAhead, expected } of loadVectors("correction")) {
   test(`correction: ${name}`, () => {
     assertClose(correctPm25({ station, modelNow, model, hoursAhead }), expected);
+  });
+}
+
+for (const { name, station, model, expected } of loadVectors("now_pm25")) {
+  test(`now_pm25: ${name}`, () => {
+    const actual = pm25FromNow({ station, model });
+    assert.equal(actual.length, expected.length);
+    expected.forEach((value, hour) => {
+      if (value === null) assert.equal(actual[hour], null);
+      else assertClose(actual[hour], value);
+    });
   });
 }
 

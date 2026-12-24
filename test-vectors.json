@@ -1,5 +1,5 @@
 {
- "note": "Expected values follow RULES.md. Compare decimals with tolerance 0.05. Shared by the webapp (JavaScript) and Android (Kotlin): both must pass every case. In now cases, hours not listed have no forecast, and hour verdicts are already worked out. now_pm25 lists the PM2.5 used for each hour, starting with the current one. The windows cases are added in W2.5.",
+ "note": "Expected values follow RULES.md. Compare decimals with tolerance 0.05. Shared by the webapp (JavaScript) and Android (Kotlin): both must pass every case. In now cases, hours not listed have no forecast, and hour verdicts are already worked out. now_pm25 lists the PM2.5 used for each hour, starting with the current one. In windows cases, hours not listed have no forecast, and expected has one entry per day, starting with today.",
  "hour": [
   {
    "name": "clean morning",
@@ -1697,6 +1697,1156 @@
    "expected": [
     60,
     25
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "name": "cleanest of equal verdicts",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 25,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "verdict beats a lower penalty",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 35,
+     "apparentTemp": 31,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "CAUTION",
+     "pm25": 10,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "CAUTION",
+     "pm25": 10,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T05:00",
+      "end": "2027-01-10T06:00",
+      "verdict": "GO",
+      "penalty": 1.0973
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "tie goes to the earliest",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T05:00",
+      "end": "2027-01-10T06:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "cooler hour wins",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 30,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 27,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 29,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 0.5604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "below 24 degrees gives no bonus",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 21,
+     "apparentTemp": 18,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 22,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T05:00",
+      "end": "2027-01-10T06:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "light rain counts against an hour",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0.4
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 22,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 23,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 0.3964
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "90 minutes needs two hours",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 90,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 10,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T08:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "window takes its worst hour",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 120,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "CAUTION",
+     "pm25": 40,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "SKIP",
+     "pm25": 60,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T05:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "CAUTION",
+      "penalty": 0.5405
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "a day of all skip",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "SKIP",
+     "pm25": 60,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "SKIP",
+     "pm25": 60,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "SKIP",
+     "pm25": 60,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "noGoodWindow"
+    }
+   ]
+  },
+  {
+   "name": "trailing missing hours do not hide a window",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "CAUTION",
+     "pm25": 40,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T05:00",
+      "end": "2027-01-10T06:00",
+      "verdict": "CAUTION",
+      "penalty": 0.7207
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "no forecast at all",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "missing"
+    }
+   ]
+  },
+  {
+   "name": "missing hours are not called no good window",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "SKIP",
+     "pm25": 60,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "NO_DATA",
+     "pm25": null,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "SKIP",
+     "pm25": 60,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "missing"
+    }
+   ]
+  },
+  {
+   "name": "a window next to a missing hour is not used",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 120,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "NO_DATA",
+     "pm25": null,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "missing"
+    }
+   ]
+  },
+  {
+   "name": "a window that has started is not offered",
+   "now": "2027-01-10T05:01",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 10,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 25,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "a window starting right now is offered",
+   "now": "2027-01-10T05:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 10,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 25,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T05:00",
+      "end": "2027-01-10T06:00",
+      "verdict": "GO",
+      "penalty": 0.1802
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "nothing left today, tomorrow still shown",
+   "now": "2027-01-10T07:30",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 2,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-11T05:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-11T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-11T07:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "noWindow"
+    },
+    {
+     "date": "2027-01-11",
+     "best": {
+      "start": "2027-01-11T06:00",
+      "end": "2027-01-11T07:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "range starting on the half hour",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:30",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 10,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "range ending on the half hour",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "07:30"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 10,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "evening range can win, hours outside are ignored",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    },
+    {
+     "start": "16:00",
+     "end": "19:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T08:00",
+     "verdict": "GO",
+     "pm25": 1,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T12:00",
+     "verdict": "GO",
+     "pm25": 1,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T16:00",
+     "verdict": "GO",
+     "pm25": 25,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T17:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T18:00",
+     "verdict": "GO",
+     "pm25": 25,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T17:00",
+      "end": "2027-01-10T18:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "windows do not join two ranges",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 120,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "06:00"
+    },
+    {
+     "start": "06:00",
+     "end": "07:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T08:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "noWindow"
+    }
+   ]
+  },
+  {
+   "name": "run longer than the range",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 240,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T08:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": null,
+     "reason": "noWindow"
+    }
+   ]
+  },
+  {
+   "name": "range ending at midnight",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "22:00",
+     "end": "24:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T22:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T23:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 24,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T23:00",
+      "end": "2027-01-11T00:00",
+      "verdict": "GO",
+      "penalty": 0.3604
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "standard limit weighs air less",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "07:00"
+    }
+   ],
+   "pm25SkipLimit": 55.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 27,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T05:00",
+      "end": "2027-01-10T06:00",
+      "verdict": "GO",
+      "penalty": 0.5405
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "stricter limit weighs air more",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "07:00"
+    }
+   ],
+   "pm25SkipLimit": 35.5,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 30,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 20,
+     "apparentTemp": 27,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 0.7634
+     },
+     "reason": null
+    }
    ]
   }
  ]

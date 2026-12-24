@@ -103,15 +103,18 @@ If the station is valid and the model's PM2.5 for the current hour is at least 5
 
 ## 7. Best windows
 
-1. Candidates start on the hour, fit fully inside an allowed range, and last the run length rounded up to whole hours.
-2. A window's verdict is its worst hour.
+1. Candidates start on the hour, fit fully inside an allowed range, and last the run length rounded up to whole hours. A window that has already started is not a candidate.
+2. A window's verdict is its worst hour, in the order of section 6 rule 3. An hour with no forecast counts as NO DATA.
 3. Rank by verdict, then lowest mean penalty, then earliest start.
 
         penalty = pm25 / pm25_skip_limit
                 + max(0, apparent_temp - 24) / 15
                 + rain / 7.6
 
-4. Show the best window per day. If every window is SKIP, show "No good window".
+4. Show the best window per day. Only GO and CAUTION windows can be shown. If there is none:
+   - every window is SKIP: show "No good window"
+   - any window is NO DATA: show "No data", because a good window may be hidden behind the gap
+   - no candidates are left: show no window for that day
 5. The penalty only ranks windows. It never changes a verdict and is never shown.
 
 ## 8. Time handling

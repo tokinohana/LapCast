@@ -1,6 +1,6 @@
 # LapCast: product spec
 
-Working name. Status: draft v2, 24 December 2026. Webapp first, then Android.
+Working name. Status: draft v3, 24 December 2026. Webapp first, then Android.
 
 ## 1. What it is
 
@@ -27,7 +27,7 @@ Target device for both: Redmi Note 13 Pro 5G. The webapp also works in a desktop
 - **Never say "safe".** The app reports conditions against thresholds. It is not medical advice.
 - **Missing data is never GO.**
 - **Measured and estimated look different.** Forecasts are always labelled as estimates.
-- **The webapp owns the design.** Android copies it and never leads it.
+- **The webapp owns the design.** `DESIGN.md` describes it, and `design/tokens.json` holds its values. Android copies it and never leads it.
 
 ## 3. Factors
 
@@ -55,15 +55,15 @@ Not covered: traffic, flooding, street safety, your sleep, fitness or illness. T
 | F4 Settings | yes | yes |
 | F5 Accuracy check | yes | no, uses the webapp's result |
 | F6 Webapp basics | yes | no |
-| F7 Design handoff | AC7.1, AC7.2 | AC7.3 |
+| F7 Design handoff | AC7.1, AC7.2, AC7.4 | AC7.3 |
 
 ### F1. Verdict
 - **AC1.1** Shows verdict, main reason, PM2.5, apparent temperature, rain, and the next good window.
 - **AC1.2** Shows a clock time for the last update ("Updated 05:40"), not "5 min ago", because the widget cannot count up if Android stops the app. The webapp does the same, so both read alike.
-- **AC1.3** GO and CAUTION always carry an expiry ("GO until 07:00"). An old widget is then visibly out of date even if the app was killed. The exact wording depends on `RULES.md` section 6, question A.
+- **AC1.3** GO and CAUTION always show the latest start ("Start by 06:00", `RULES.md` section 6). An old widget is then visibly out of date even if the app was killed. SKIP and NO DATA have no start-by line.
 - **AC1.4** Shows station name and distance, or "Estimate, no nearby station".
 - **AC1.5** Verdict is readable without colour: word plus icon.
-- **AC1.6** The widget works at 4x2 and 2x2, first as a preview in the webapp, then on Android. The 2x2 size shows verdict, expiry and reason only.
+- **AC1.6** The widget works at 4x2 and 2x2, first as a preview in the webapp, then on Android. The 2x2 size shows verdict, start-by time and reason only.
 
 ### F2. Refresh
 - **AC2.1** Tapping refresh gets location, fetches data and redraws within 15 seconds on a normal connection.
@@ -73,10 +73,10 @@ Not covered: traffic, flooding, street safety, your sleep, fitness or illness. T
 
 ### F3. Calendar of running windows
 - **AC3.1** Grid of 5 days by hour. Each cell shows its estimated verdict.
-- **AC3.2** The best window per day is highlighted, within the user's allowed hours.
+- **AC3.2** The best window per day is highlighted, within the user's allowed hours. Today, only windows that have not started yet count.
 - **AC3.3** Tapping a cell lists every factor, its value and its verdict.
 - **AC3.4** Days 1-2 are labelled "Estimate". Days 3-5 are labelled "Low confidence".
-- **AC3.5** Forecast cells say "Likely good", "Maybe" or "Skip", never "GO".
+- **AC3.5** Forecast cells say "Likely good", "Maybe", "Skip" or "No data", never "GO".
 
 ### F4. Settings
 - **AC4.1** Allowed hours (default 05:00-08:00 and 16:00-19:00) and run length (default 60 minutes).
@@ -100,7 +100,8 @@ Not covered: traffic, flooding, street safety, your sleep, fitness or illness. T
 - **AC6.5** Usable at 360 px wide and on a desktop screen.
 
 ### F7. Design handoff
-- **AC7.1** Every colour, text size, spacing, corner size and verdict word comes from `design/tokens.json`.
+- **AC7.1** Every colour, text size, spacing, corner size and verdict word comes from `design/tokens.json`, which starts from the values in `DESIGN.md`.
+- **AC7.4** Layout, wording and components follow `DESIGN.md`.
 - **AC7.2** The widget preview shows 4x2 and 2x2, light and dark, for all four verdicts, using only what `ARCHITECTURE.md` section 5 allows.
 - **AC7.3** (Android) Side by side with `design/reference/`, the wording, colours, icons, order and layout match. Small differences in text rendering are fine.
 

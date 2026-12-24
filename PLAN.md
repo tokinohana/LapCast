@@ -2,7 +2,20 @@
 
 Two phases. The webapp (W) is finished and in use before any Android (A) work starts.
 
-One task per session. A task is finished only when its "Done when" is true. Tests come before code.
+A task is finished only when its "Done when" is true. Tests come before code.
+
+## Working mode
+
+Set by the user on 24 December 2026. Claude writes the tests and the plan for each task, carries them out, and moves on to the next task without waiting for approval. After each finished task: `make check` is green, one line goes in `PROGRESS.md`, and the work is committed locally.
+
+Claude stops and asks only when it is critical:
+
+- A limit changes, or a rule changes so that a verdict becomes more lenient. A rule that is unclear is filled in the stricter way, written in `RULES.md`, and reported.
+- An existing test case would have to change. Adding cases is fine.
+- A new dependency or permission is needed.
+- Something would be published, uploaded, paid for, or deleted for good.
+- The scope in `SPEC.md` would change.
+- A stop point or the phase gate is reached, or a check needs the real phone or the user's judgement. These stay the user's to confirm.
 
 ---
 
@@ -14,7 +27,7 @@ One task per session. A task is finished only when its "Done when" is true. Test
   *Done when:* it works in Chrome on the Redmi. If WAQI blocks browser requests, stop and ask: that would need a backend, which changes the design.
 - **W0.2 Real API responses.** Save one response from each API for a public landmark, not your home, in `fixtures/`.
   *Done when:* field names in `ARCHITECTURE.md` section 6 are confirmed or corrected, and the preceding-hour rule in `RULES.md` section 8 is confirmed.
-- **W0.3 Station check.** Partly done: Menteng (A521365) is live, about 7 km from Ancol. Ancol Timur is offline.
+- **W0.3 Station check.** Partly done: Menteng (A521365) is live, about 7 km from Ancol. WAQI no longer knows Ancol Timur.
   *Done when:* on 10 mornings at running time you have noted the Menteng reading, its age, and the Ancol reading in the IQAir app. If the GO / CAUTION / SKIP band differs on more than 3, Menteng is not a good stand-in for Ancol.
 
 W0.3 takes 10 mornings, so W1 to W3 may run alongside it.
@@ -32,7 +45,7 @@ W0.3 takes 10 mornings, so W1 to W3 may run alongside it.
 - **W2.1** Failing tests that load `test-vectors.json`.
 - **W2.2** One-hour verdict. *Done when:* `hour` cases pass.
 - **W2.3** AQI conversion and forecast correction. *Done when:* `aqi_to_pm25` and `correction` cases pass.
-- **W2.4** Settle the open questions in `RULES.md` section 6 with the user. Then add `now` cases to `test-vectors.json`, and get them reviewed by the user before writing code.
+- **W2.4** `now` verdict. The `now` cases in `test-vectors.json` were reviewed by the user.
   *Done when:* cases cover all six rules in section 6, including a run crossing midnight, and pass.
 - **W2.5** Add `windows` cases the same way, then the window finder.
   *Done when:* cases cover ranking, ties, a day of all SKIP, and trailing missing data, and pass.
@@ -41,14 +54,33 @@ W0.3 takes 10 mornings, so W1 to W3 may run alongside it.
 
 ## W3. Data
 
-- **W3.1** Parse the three saved responses, including nulls and a WAQI error.
+- **W3.1** Turn API responses into verdicts, in the core:
+  - Parse the three saved responses, including nulls and a WAQI error.
+  - Choose a valid station (`RULES.md` section 4).
+  - Build the hour list, with the next-hour shift (section 8) and storms in neighbouring hours (section 1).
+  - Put it together into one snapshot.
 - **W3.2** Network layer with 10-second timeouts and parallel calls.
 - **W3.3** Snapshot and settings storage.
   *Done when:* every web row in `ARCHITECTURE.md` section 7 has a test.
 
+## D. Design draft
+
+Made in a separate Claude Code session, alongside W0 to W3.
+
+- **D1** `DESIGN.md`: the design system. Colours, type, spacing, layout, wording and components.
+  *Done:* drafted 24 December 2026.
+- **D2** `design/stitch-prompts.md`: prompts for Google Stitch, one per screen.
+  *Done:* drafted 24 December 2026.
+- **D3** The user runs the prompts and saves the versions they like in `design/mockups/`. Optional: W4 can start from `DESIGN.md` alone.
+
+How it fits: `DESIGN.md` proposes, `design/tokens.json` decides once W4.1 exists, and `design/reference/` holds only the approved screenshots from W6.3. Mockups are a reference to look at, never code to copy.
+
 ## W4. Now screen and design
 
-- **W4.1** `design/tokens.json` and the script that generates `tokens.css` from it.
+Follow `DESIGN.md` for layout, wording and components, and `design/mockups/` where they exist.
+
+
+- **W4.1** `design/tokens.json`, filled with the values from `DESIGN.md`, and the script that generates `tokens.css` from it. From here on, `tokens.json` wins if the two differ.
 - **W4.2** Now screen with real data, light and dark.
 - **W4.3** Settings: token, station IDs, hours, run length, profile, limits, manual place.
 - **W4.4** Widget preview page: the 4x2 and 2x2 widgets, drawn at real size with only what `ARCHITECTURE.md` section 5 allows. Measure the real size from a screenshot of any 4x2 and 2x2 widget on the Redmi.

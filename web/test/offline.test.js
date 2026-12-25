@@ -105,3 +105,18 @@ test("API requests are never handled or saved", () => {
   assert.equal(get("./", "POST"), null);
   assert.equal(files.size, 0);
 });
+
+test("one stalled request is enough: the next files come from the saved copy at once", async () => {
+  let network = async () => page("saved");
+  let calls = 0;
+  const { get, install } = startWorker((url) => network(url));
+  await install();
+  network = async () => {
+    calls += 1;
+    throw new DOMException("Too slow", "TimeoutError");
+  };
+  assert.equal((await get("./")).body, "saved");
+  assert.equal((await get("src/now-page.js")).body, "saved");
+  assert.equal((await get("src/dom.js")).body, "saved");
+  assert.equal(calls, 1);
+});

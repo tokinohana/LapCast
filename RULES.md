@@ -130,3 +130,16 @@ If the station is valid and the model's PM2.5 for the current hour is at least 5
 - `weather_code` covers the preceding hour only for rain and storms. Cloud and fog codes describe the moment itself, but they never affect a verdict, so the whole field is shifted.
 - `apparent_temperature`, `pm2_5` and `ozone` describe the moment itself. The 06:00-07:00 slot uses their 06:00 value.
 - Checked against Open-Meteo's docs on 24 December 2026 (task W0.2).
+
+## 9. Accuracy log
+
+Only the webapp keeps this log (`SPEC.md` F5). It never changes a verdict by itself.
+
+1. Every successful refresh saves the PM2.5 forecast and the forecast verdict shown for each hour that a reading could be compared with, and the station reading if it is valid (section 4).
+2. A reading is compared with the forecast for the hour in which it was **measured**, not the hour of the refresh. The two can differ, because a reading may be 2 hours old.
+3. The forecast must have been made 18 to 30 hours before the reading was measured, for a place within 10 km of the current one. If several qualify, the one closest to 24 hours is used, and of two equally close the older.
+4. The baseline is a reading from the **same station**, measured 23 to 25 hours earlier. If several qualify, the one closest to 24 hours is used.
+5. Without both a forecast and a baseline there is no comparison.
+6. Each station and hour counts once, however often the app is refreshed.
+7. A comparison keeps the PM2.5 values, not their bands, so it can be judged again if the limits change.
+8. Forecasts and readings are dropped once they are too old to be used. The newest 1,000 comparisons are kept.

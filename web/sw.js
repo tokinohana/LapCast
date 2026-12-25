@@ -2,6 +2,7 @@
 // their addresses hold the WAQI token, and old conditions must not look new.
 const CACHE = "lapcast-files-v1";
 const NETWORK_TIMEOUT_MS = 4_000;
+const STALLED_MS = 15_000;
 
 const APP_FILES = [
   "./",
@@ -14,6 +15,7 @@ const APP_FILES = [
   "./src/app.css",
   "./src/calendar-page.js",
   "./src/calendar-view.js",
+  "./src/core/accuracy.js",
   "./src/core/air.js",
   "./src/core/hour-list.js",
   "./src/core/hours.js",
@@ -73,15 +75,23 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// The network goes first, so a new version is never hidden by an old copy.
+let stalledUntil = 0;
+
+// The network goes first, so a new version is never hidden by an old copy. After one timeout the
+// saved copies go first for a while: files load in layers, and each layer would wait again.
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
+  if (Date.now() < stalledUntil) {
+    const saved = await cache.match(request, { ignoreSearch: true });
+    if (saved) return saved;
+  }
   try {
     const response = await fetch(request, { signal: AbortSignal.timeout(NETWORK_TIMEOUT_MS) });
     if (!response.ok) throw new Error("Unusable response");
     await cache.put(request, response.clone());
     return response;
-  } catch {
+  } catch (error) {
+    if (error.name === "TimeoutError") stalledUntil = Date.now() + STALLED_MS;
     const saved = await cache.match(request, { ignoreSearch: true });
     return saved ?? fetch(request);
   }

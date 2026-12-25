@@ -237,3 +237,22 @@ test("the first run waits longer for a location than later ones", async () => {
   await run({ geolocation });
   assert.deepEqual(timeouts, [10_000, 5_000]);
 });
+
+test("each refresh is added to the accuracy log", async () => {
+  const { storage, run } = setUp();
+  await run();
+  const { forecasts, readings } = storage.loadAccuracyLog();
+  assert.equal(forecasts.length, 1);
+  assert.deepEqual(
+    readings.map(({ station }) => station),
+    ["The Pakubuwono Menteng"],
+  );
+});
+
+test("a failed refresh leaves the accuracy log alone", async () => {
+  const { storage, run } = setUp();
+  await run();
+  const before = storage.loadAccuracyLog();
+  await run({ fetch: async () => offline(), clock: () => NOW_MS + 60 * 60_000 });
+  assert.deepEqual(storage.loadAccuracyLog(), before);
+});

@@ -99,7 +99,7 @@ LapCast/
     ├── calendar.html          # 5-day running-window calendar screen
     ├── settings.html          # Settings (hours, profile, limits, stations, place) and forecast accuracy
     ├── widget-preview.html    # 4×2 and 2×2 Android widget design preview
-    ├── fonts/                 # Self-hosted Newsreader and IBM Plex Sans, with licences
+    ├── fonts/                 # Self-hosted Barlow Condensed and IBM Plex Sans, with licences
     ├── manifest.webmanifest   # Installable web app manifest
     ├── sw.js                  # Network-first service worker (app shell only)
     ├── vercel.json            # Vercel static hosting header configuration
@@ -170,6 +170,6 @@ make format         # npx --no-install biome check --write
 - **Current Status:** The Phase 1 webapp is built and deployed, and its design is frozen in `design/reference/` (`W6.3`). Each refresh logs the PM2.5 forecast and the station reading in the browser (`W6.1`), and Settings shows how often the forecast was right compared with "same as this hour yesterday" (`W6.2`). From 30 comparisons on, a PM2.5 forecast that is not right more often than that baseline is left out of the calendar and the next good window; the verdict on the Now screen always uses PM2.5. No real accuracy results exist yet. Still open before the Phase 2 Android gate: `W0.3` (10-morning station check), `F1`–`F7` on the real Redmi, a week of real use, and the decision whether the widget is still wanted.
 - **Known Limits:** Outside Europe, Open-Meteo's air forecast grid is coarse (~45 km, 3-hour steps, updated every 12 hours); station bias correction is unproven until 30 comparisons accumulate; the default Ancol station (Menteng) sits ~7 km inland; the webapp has no background refresh; and clearing browser site data removes settings, token, and accuracy history.
 - **Data Credits:** Weather and air forecasts by **Open-Meteo** and **CAMS**. Station readings by the **World Air Quality Index Project (WAQI)** and each station's reported agency.
-- **Fonts:** **Newsreader** and **IBM Plex Sans**, self-hosted in `web/fonts/` under the SIL Open Font License 1.1.
+- **Fonts:** **Barlow Condensed** and **IBM Plex Sans**, self-hosted in `web/fonts/` under the SIL Open Font License 1.1.
 - **Docs:** [`SPEC.md`](./SPEC.md) · [`RULES.md`](./RULES.md) · [`ARCHITECTURE.md`](./ARCHITECTURE.md) · [`DESIGN.md`](./DESIGN.md) · [`PLAN.md`](./PLAN.md) · [`PROGRESS.md`](./PROGRESS.md) · [`AGENTS.md`](./AGENTS.md)
 - **License:** Not yet selected (no `LICENSE` file in the repository yet; tracked as task `O1` in `PLAN.md`).

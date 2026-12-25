@@ -58,22 +58,19 @@ colors:
     scrim: "#000000"
 typography:
   verdict:
-    fontFamily: Newsreader
-    fontStyle: italic
+    fontFamily: Barlow Condensed
     fontSize: 56px
     fontWeight: 800
     lineHeight: 1
     letterSpacing: 0em
   headline:
-    fontFamily: Newsreader
-    fontStyle: italic
+    fontFamily: Barlow Condensed
     fontSize: 24px
     fontWeight: 700
     lineHeight: 1.25
     fontFeature: '"lnum", "tnum"'
   brand:
-    fontFamily: Newsreader
-    fontStyle: italic
+    fontFamily: Barlow Condensed
     fontSize: 18px
     fontWeight: 700
     lineHeight: 1.35
@@ -249,7 +246,7 @@ Dark theme is a full palette, not an inversion. Its solid colours are slightly d
 
 Two families, chosen by the user on 25 December 2026, plus the system font for widgets:
 
-- **Newsreader Italic** for the verdict word, headlines and the LapCast wordmark. Nothing else is italic.
+- **Barlow Condensed**, upright, for the verdict word, headlines and the LapCast wordmark. Nothing is italic.
 - **IBM Plex Sans**, always upright, for everything you read or tap: headings, buttons, values, body text, labels and calendar cells.
 - **The system font** for all text in a widget, not only the verdict, because Android's widget toolkit cannot load fonts. `Roboto` in the widget tokens above is a stand-in for it.
 
@@ -264,7 +261,7 @@ The font files are in `web/fonts/` with their licences (Open Font License), and 
 - **label:** station, update time, units, column headings.
 - **cell:** calendar cells only. Nothing is smaller than 12px.
 
-GO, CAUTION, SKIP and NO DATA are written in capitals. Everything else is sentence case. Implement sizes in `rem`, so the phone's font size setting works. At the largest setting, text wraps and panels grow. The verdict and start-by time are never cut off. CAUTION, with its slant, is about 5 times as wide as its font size, so the verdict is capped at a fifth of the panel's inner width.
+GO, CAUTION, SKIP and NO DATA are written in capitals. Everything else is sentence case. Implement sizes in `rem`, so the phone's font size setting works. At the largest setting, text wraps and panels grow. The verdict and start-by time are never cut off. The verdict is capped at a fifth of the panel's inner width, so CAUTION stays on one line.
 
 ## Layout
 
@@ -359,4 +356,4 @@ Short, factual, and never cheerful about bad air.
 - Don't combine factors into a score, gauge, ring or percentage. The worst factor decides.
 - Don't add weather photos, maps, illustrations, greetings, streaks or running statistics.
 - Don't use shadows, gradients or blur.
-- Don't add a third font family, use italics for body text, or load fonts from another site.
+- Don't add a third font family, use italics, or load fonts from another site.

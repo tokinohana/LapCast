@@ -43,7 +43,7 @@ Deliberately left out: a backend, web frameworks, dependency injection framework
     scripts/               Generates tokens.css, words.js and icons.js from design/
     web/
       *.html               One page per screen: index (Now), calendar, settings, widget-preview
-      fonts/               Newsreader and IBM Plex Sans, with their licences
+      fonts/               Barlow Condensed and IBM Plex Sans, with their licences
       sw.js                Saves the app files for offline use. A test checks its file list
       src/core/            Rules, windows, correction, API parsing. Pure functions.
       src/                 Screens, location, network, storage

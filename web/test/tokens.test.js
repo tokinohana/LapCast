@@ -71,13 +71,13 @@ test("every text style names a font, and its file is there in that weight and sl
   }
 });
 
-test("only the verdict, headlines and the brand are italic, and widgets use the system font", () => {
+test("only the verdict, headlines and the brand use the display font, and widgets use the system font", () => {
   const named = (matches) =>
     Object.entries(typography)
       .filter(([, style]) => matches(style))
       .map(([name]) => name);
   assert.deepEqual(
-    named(({ fontStyle }) => fontStyle === "italic"),
+    named(({ fontFamily }) => fontFamily === "Barlow Condensed"),
     ["verdict", "headline", "brand"],
   );
   assert.deepEqual(

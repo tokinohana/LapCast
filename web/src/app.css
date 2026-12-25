@@ -129,8 +129,7 @@ nav {
   border-radius: var(--rounded-panel);
 }
 
-/* CAUTION, with the overhang of its last slanted letter, is about 5 times as wide as its font
-   size. Tied to the panel, the word shrinks at very large font settings instead of breaking in two. */
+/* Tied to the panel, the word shrinks at very large font settings instead of breaking in two. */
 .panel {
   container-type: inline-size;
 }

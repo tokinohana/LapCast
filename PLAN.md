@@ -109,7 +109,7 @@ Follow `DESIGN.md` for layout, wording and components, and `design/mockups/` whe
   *Done when:* F5 passes. Whenever 30 comparisons are reached, apply AC5.3 honestly.
 - **W6.3** Freeze the design. Save reference screenshots of every screen and both widget previews, light and dark, in `design/reference/`.
   *Done when:* F7 web criteria pass and the user approves the screenshots.
-  *Done:* 25 December 2026. The same day the user chose the fonts (Newsreader Italic and IBM Plex Sans, `DESIGN.md`), and the screenshots were taken again. No design change is pending.
+  *Done:* 25 December 2026. The same day the user chose the fonts (Barlow Condensed and IBM Plex Sans, `DESIGN.md`). The screenshots in `design/reference/` still show Newsreader, the first choice: take them again before A0.
 
 ---
 

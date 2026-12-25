@@ -55,10 +55,10 @@ flowchart LR
 
 | Module | Path | Stack | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Decision Core** | `web/src/core/` | JavaScript (ES modules) | Pure rules, station selection, AQI conversion, correction, parsing, snapshots, windows, and accuracy log matching (16 modules). |
+| **Decision Core** | `web/src/core/` | JavaScript (ES modules) | Pure rules, station selection, AQI conversion, correction, parsing, snapshots, windows, accuracy log matching, and the forecast hit rate. |
 | **Web App UI & Platform** | `web/` (`*.html`, `web/src/`) | HTML, CSS, JavaScript, Service Worker | Four screens (`Now`, `Calendar`, `Settings`, `Widget preview`), parallel `fetch` client, geolocation/manual fallback, `localStorage` persistence, and offline shell (`sw.js`). |
-| **Tests** | `web/test/` | Node.js built-in test runner | 16 `*.test.js` suites plus `fixtures.js` and `vectors.js` covering core rules, fixture parsing, refresh failures, storage, offline file list, views, and design tokens. |
-| **Design System & Token Script** | `design/`, `scripts/generate-tokens.js` | JSON, Node.js, HTML | Design tokens (`design/tokens.json`), Stitch prompts, reference HTML mockups, and generator outputting `tokens.css`, `words.js`, and `icons.js`. |
+| **Tests** | `web/test/` | Node.js built-in test runner | `*.test.js` suites plus `fixtures.js` and `vectors.js` covering core rules, fixture parsing, refresh failures, storage, offline file list, views, and design tokens. |
+| **Design System & Token Script** | `design/`, `scripts/generate-tokens.js` | JSON, Node.js, HTML | Design tokens (`design/tokens.json`), icons, Stitch prompts, HTML mockups, approved reference screenshots, and generator outputting `tokens.css`, `words.js`, and `icons.js`. |
 | **API Fixtures** | `fixtures/` | JSON | Saved Open-Meteo weather/air responses (public landmark) and a synthetic WAQI station response for parsing tests. |
 | **Browser Access Probe** | `probe/` | HTML, JavaScript | Standalone `W0.1` validation page used to verify geolocation and CORS access to all three APIs on mobile Chrome. |
 
@@ -78,11 +78,13 @@ LapCast/
 ├── Makefile                   # check, lint, test, tokens, tokens-write, and format targets
 ├── biome.json                 # Biome formatter and linter configuration
 ├── package.json               # Dev-only manifest (@biomejs/biome 2.6.12; ES modules)
+├── test-vectors.json          # Shared test cases for the web and Android cores
 ├── design/
+│   ├── icons/                 # Source SVG icons
 │   ├── stitch-prompts.md      # Screen prompts used with Google Stitch
 │   ├── tokens.json            # Single source of truth for colours, sizes, and copy
 │   ├── mockups/               # Reference HTML mockups (calendar, factor-details, now, settings, widget-preview)
-│   └── reference/             # Reserved for approved W6.3 screenshots (.gitkeep only)
+│   └── reference/             # Approved W6.3 screenshots (phone and desktop, light and dark)
 ├── fixtures/
 │   ├── open-meteo-air.json    # Saved Open-Meteo air quality response (public landmark)
 │   ├── open-meteo-weather.json # Saved Open-Meteo weather response (public landmark)
@@ -91,11 +93,11 @@ LapCast/
 │   ├── index.html             # Standalone W0.1 browser API and geolocation probe
 │   └── probe.js               # CORS and geolocation probe script
 ├── scripts/
-│   └── generate-tokens.js     # Generates tokens.css, words.js, and icons.js from design/tokens.json
+│   └── generate-tokens.js     # Generates tokens.css, words.js, and icons.js from design/
 └── web/
     ├── index.html             # Now screen
     ├── calendar.html          # 5-day running-window calendar screen
-    ├── settings.html          # Token, stations, profile, limits, and manual place settings
+    ├── settings.html          # Settings (hours, profile, limits, stations, place) and forecast accuracy
     ├── widget-preview.html    # 4×2 and 2×2 Android widget design preview
     ├── manifest.webmanifest   # Installable web app manifest
     ├── sw.js                  # Network-first service worker (app shell only)
@@ -103,8 +105,8 @@ LapCast/
     ├── .vercelignore          # Excludes non-app files from deployment
     ├── src/
     │   ├── *.js, *.css        # Page controllers, views, storage, network, location, generated assets
-    │   └── core/              # Pure decision engine (16 modules)
-    └── test/                  # 16 *.test.js suites, fixtures.js, and vectors.js
+    │   └── core/              # Pure decision engine
+    └── test/                  # *.test.js suites, fixtures.js, and vectors.js
 ```
 
 ---
@@ -143,7 +145,7 @@ make format         # npx --no-install biome check --write
 
 - **Webapp (`web/`):** Deployed as static files on **Vercel** (`web/` root only, no build step), live at [lapcast.vercel.app](https://lapcast.vercel.app). `web/vercel.json` configures response headers and `web/.vercelignore` excludes non-app files so docs, tests, and local files are not served.
 - **Continuous Deployment:** Vercel is linked to `tokinohana/LapCast` on GitHub — every push to `main` deploys automatically. Run `make check` before pushing.
-- **Last Verified Deploy (`review-fixes`):** All 47 live files matched the repository, `make check` passed on `main` prior to push, and spot-checked non-app paths (a test file, `PROGRESS.md`, and `.env.local`) returned `404`.
+- **Last Verified Deploy (25 December 2026, `W6.2` and `W6.3`):** All 50 live files matched the repository, `make check` passed on `main` prior to push, and spot-checked non-app paths (a test file, `PROGRESS.md`, a reference screenshot, and `.env.local`) returned `404`.
 
 *External APIs called directly from the browser (no proxy or credentials committed):*
 - `https://api.open-meteo.com/v1/forecast`
@@ -164,7 +166,7 @@ make format         # npx --no-install biome check --write
 
 ## Docs & License
 
-- **Current Status:** Phase 1 webapp is built and deployed, including `W6.1` accuracy-log collection (storing browser-side comparisons for forecasts made 18–30 hours earlier against same-station readings 23–25 hours prior, capped at 1,000 entries) and the merged `review-fixes` pass (per-station agency credits instead of hard-coded `"Nafas"`, clearing the `"Saved"` indicator when stations are edited, added, moved, or removed, and no longer treating unnamed stations as the same station). Next up is `W6.2` (displaying how often the forecast was right compared with "same as yesterday"). Still open before the Phase 2 Android gate: `W0.3` (10-morning station check), `W6.2`, `W6.3` (freezing `design/reference/` screenshots), and full Redmi device checks for `F1`–`F7` plus a week of real use.
+- **Current Status:** The Phase 1 webapp is built and deployed, and its design is frozen in `design/reference/` (`W6.3`). Each refresh logs the PM2.5 forecast and the station reading in the browser (`W6.1`), and Settings shows how often the forecast was right compared with "same as this hour yesterday" (`W6.2`). From 30 comparisons on, a PM2.5 forecast that is not right more often than that baseline is left out of the calendar and the next good window; the verdict on the Now screen always uses PM2.5. No real accuracy results exist yet. Still open before the Phase 2 Android gate: `W0.3` (10-morning station check), `F1`–`F7` on the real Redmi, a week of real use, and the decision whether the widget is still wanted.
 - **Known Limits:** Outside Europe, Open-Meteo's air forecast grid is coarse (~45 km, 3-hour steps, updated every 12 hours); station bias correction is unproven until 30 comparisons accumulate; the default Ancol station (Menteng) sits ~7 km inland; the webapp has no background refresh; and clearing browser site data removes settings, token, and accuracy history.
 - **Data Credits:** Weather and air forecasts by **Open-Meteo** and **CAMS**. Station readings by the **World Air Quality Index Project (WAQI)** and each station's reported agency.
 - **Docs:** [`SPEC.md`](./SPEC.md) · [`RULES.md`](./RULES.md) · [`ARCHITECTURE.md`](./ARCHITECTURE.md) · [`DESIGN.md`](./DESIGN.md) · [`PLAN.md`](./PLAN.md) · [`PROGRESS.md`](./PROGRESS.md) · [`AGENTS.md`](./AGENTS.md)

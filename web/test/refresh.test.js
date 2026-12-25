@@ -256,3 +256,48 @@ test("a failed refresh leaves the accuracy log alone", async () => {
   await run({ fetch: async () => offline(), clock: () => NOW_MS + 60 * 60_000 });
   assert.deepEqual(storage.loadAccuracyLog(), before);
 });
+
+const comparisonsOf = (count, forecast) =>
+  Array.from({ length: count }, () => ({
+    station: "Menteng",
+    measuredAt: "2026-12-01T05:00",
+    actual: 10,
+    forecast,
+    forecastVerdict: "GO",
+    baseline: 10,
+  }));
+
+test("a forecast that does not beat the baseline is left out of the calendar", async () => {
+  const leavesOut = async (count, forecast, settings) => {
+    const { storage, run } = setUp({ settings });
+    storage.saveAccuracyLog({
+      ...storage.loadAccuracyLog(),
+      comparisons: comparisonsOf(count, forecast),
+    });
+    return (await run()).snapshot.leavesOutPm25;
+  };
+  assert.equal(await leavesOut(29, 80), false);
+  assert.equal(await leavesOut(30, 80), true);
+});
+
+test("the 30th comparison counts in the refresh that makes it", async () => {
+  const { storage, run } = setUp();
+  await run({ clock: () => NOW_MS });
+  const [reading] = storage.loadAccuracyLog().readings;
+  const dayBefore = (time) => time.replace("12-24", "12-23");
+  storage.saveAccuracyLog({
+    forecasts: [
+      {
+        fetchedAt: dayBefore(reading.measuredAt),
+        latitude: -6.18,
+        longitude: 106.83,
+        hours: [{ start: "2026-12-24T12:00", verdict: "GO", pm25: 80 }],
+      },
+    ],
+    readings: [{ ...reading, measuredAt: dayBefore(reading.measuredAt) }],
+    comparisons: comparisonsOf(29, 80),
+  });
+  const { snapshot } = await run();
+  assert.equal(storage.loadAccuracyLog().comparisons.length, 30);
+  assert.equal(snapshot.leavesOutPm25, true);
+});

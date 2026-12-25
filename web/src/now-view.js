@@ -13,6 +13,7 @@ import {
   stationLine,
   stationName,
   updatedText,
+  withoutPm25Text,
 } from "./format.js";
 import { CURRENT_LOCATION } from "./location.js";
 import { WORDS } from "./words.js";
@@ -68,7 +69,8 @@ function factorRows({ now }, factors, showVerdicts) {
   return [...rows.filter(({ isReason }) => isReason), ...rows.filter(({ isReason }) => !isReason)];
 }
 
-function nextView(windows, now, isOld) {
+function nextView({ windows, leavesOutPm25 }, now, isOld) {
+  const labelled = leavesOutPm25 ? withoutPm25Text : (text) => text;
   const { window, reason } = isOld ? { window: null, reason: "missing" } : nextWindow(windows, now);
   if (window === null) {
     const text = reason === "missing" ? NO_DATA_TEXT : "No good window";
@@ -78,9 +80,11 @@ function nextView(windows, now, isOld) {
   const daysAhead = windows.findIndex(({ best }) => best === window);
   return {
     text: `${day} ${clockOf(window.start)} to ${clockOf(window.end)}`,
-    shortText: `${day === "Today" || day === "Tomorrow" ? day.toLowerCase() : day} ${clockOf(window.start)}`,
+    shortText: labelled(
+      `${day === "Today" || day === "Tomorrow" ? day.toLowerCase() : day} ${clockOf(window.start)}`,
+    ),
     verdict: window.verdict,
-    confidence: confidenceOf(daysAhead),
+    confidence: labelled(confidenceOf(daysAhead)),
   };
 }
 
@@ -103,6 +107,6 @@ export function nowView({ snapshot, settings, nowMs }) {
     updated: updatedText(snapshot.fetchedAt, now),
     runTitle: `This run, ${clockOf(snapshot.fetchedAt)} to ${clockOf(runEnd)}`,
     rows: factorRows(snapshot, factors, !expired),
-    next: nextView(snapshot.windows, now, isForecastExpired(snapshot, settings, nowMs)),
+    next: nextView(snapshot, now, isForecastExpired(snapshot, settings, nowMs)),
   };
 }

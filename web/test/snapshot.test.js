@@ -179,3 +179,23 @@ test("the nearest station explains the problem, whatever the order", () => {
   assert.equal(issue.kind, "noRecentReading");
   assert.equal(issue.name, "The Pakubuwono Menteng");
 });
+
+test("left-out PM2.5 changes the windows, never the NOW verdict or the saved hours", () => {
+  const dirty = clearMorning();
+  dirty.air.hourly.pm2_5 = dirty.air.hourly.pm2_5.map(() => 90);
+  const build = (leavesOutPm25) =>
+    buildSnapshot({
+      nowMs: NOW_MS,
+      place: MONAS,
+      responses: { ...dirty, stations: [] },
+      settings: SETTINGS,
+      leavesOutPm25,
+    });
+  const [normal, without] = [build(false), build(true)];
+  assert.equal(normal.windows[0].reason, "noGoodWindow");
+  assert.equal(without.windows[0].best.verdict, "GO");
+  assert.equal(without.now.verdict, "SKIP");
+  assert.deepEqual(without.now, normal.now);
+  assert.deepEqual(without.hours, normal.hours);
+  assert.deepEqual([normal.leavesOutPm25, without.leavesOutPm25], [false, true]);
+});

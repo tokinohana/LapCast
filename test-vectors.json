@@ -1,5 +1,5 @@
 {
- "note": "Expected values follow RULES.md. Compare decimals with tolerance 0.05. Shared by the webapp (JavaScript) and Android (Kotlin): both must pass every case. In now cases, hours not listed have no forecast, and hour verdicts are already worked out. now_pm25 lists the PM2.5 used for each hour, starting with the current one. In windows cases, hours not listed have no forecast, and expected has one entry per day, starting with today. hour_list cases hold API responses and the hours they must become.",
+ "note": "Expected values follow RULES.md. Compare decimals with tolerance 0.05. Shared by the webapp (JavaScript) and Android (Kotlin): both must pass every case. In now cases, hours not listed have no forecast, and hour verdicts are already worked out. now_pm25 lists the PM2.5 used for each hour, starting with the current one. In windows cases, hours not listed have no forecast, and expected has one entry per day, starting with today. A pm25SkipLimit of null means PM2.5 is left out (RULES.md section 10). hour_without_pm25 cases judge the same conditions with PM2.5 left out. hour_list cases hold API responses and the hours they must become.",
  "hour": [
   {
    "name": "clean morning",
@@ -740,6 +740,122 @@
    "expected": {
     "verdict": "GO",
     "reason": null
+   }
+  },
+  {
+   "name": "storm next hour does not hide missing weather code",
+   "profile": "standard",
+   "adjacentStorm": true,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": null,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "NO_DATA",
+    "reason": "missing"
+   }
+  }
+ ],
+ "hour_without_pm25": [
+  {
+   "name": "high pm25 no longer decides",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 80,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "GO",
+    "reason": null
+   }
+  },
+  {
+   "name": "missing pm25 is not NO_DATA",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": null,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "GO",
+    "reason": null
+   }
+  },
+  {
+   "name": "ozone still counts",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 80,
+    "ozone": 170,
+    "apparentTemp": 29,
+    "rainMm": 0,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "SKIP",
+    "reason": "ozone"
+   }
+  },
+  {
+   "name": "rain decides instead of pm25",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 80,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": 0.5,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "CAUTION",
+    "reason": "rainMm"
+   }
+  },
+  {
+   "name": "other missing data is still NO_DATA",
+   "profile": "standard",
+   "adjacentStorm": false,
+   "conditions": {
+    "pm25": 20,
+    "ozone": 60,
+    "apparentTemp": 29,
+    "rainMm": null,
+    "rainProb": 10,
+    "weatherCode": 2,
+    "gustKmh": 15,
+    "uv": 1
+   },
+   "expected": {
+    "verdict": "NO_DATA",
+    "reason": "missing"
    }
   },
   {
@@ -2892,6 +3008,54 @@
       "end": "2027-01-10T07:00",
       "verdict": "GO",
       "penalty": 1.0973
+     },
+     "reason": null
+    }
+   ]
+  },
+  {
+   "name": "without a pm25 limit pm25 does not rank windows",
+   "now": "2027-01-10T04:00",
+   "runMinutes": 60,
+   "allowedRanges": [
+    {
+     "start": "05:00",
+     "end": "08:00"
+    }
+   ],
+   "pm25SkipLimit": null,
+   "days": 1,
+   "hours": [
+    {
+     "start": "2027-01-10T05:00",
+     "verdict": "GO",
+     "pm25": 10,
+     "apparentTemp": 27,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T06:00",
+     "verdict": "GO",
+     "pm25": 50,
+     "apparentTemp": 24,
+     "rainMm": 0
+    },
+    {
+     "start": "2027-01-10T07:00",
+     "verdict": "GO",
+     "pm25": null,
+     "apparentTemp": 30,
+     "rainMm": 0
+    }
+   ],
+   "expected": [
+    {
+     "date": "2027-01-10",
+     "best": {
+      "start": "2027-01-10T06:00",
+      "end": "2027-01-10T07:00",
+      "verdict": "GO",
+      "penalty": 0
      },
      "reason": null
     }

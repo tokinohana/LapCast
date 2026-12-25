@@ -11,8 +11,9 @@ const PENALTY_NOISE = 1e-9;
 
 const dateOf = (minutes) => toLocalTime(minutes).slice(0, "YYYY-MM-DD".length);
 
+// Without a PM2.5 limit, PM2.5 is left out (RULES.md section 10).
 const hourPenalty = ({ pm25, apparentTemp, rainMm }, pm25SkipLimit) =>
-  pm25 / pm25SkipLimit +
+  (pm25SkipLimit === null ? 0 : pm25 / pm25SkipLimit) +
   Math.max(0, apparentTemp - COMFORTABLE_TEMP) / TEMP_SPAN +
   rainMm / RAIN_SPAN;
 

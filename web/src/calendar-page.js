@@ -172,6 +172,15 @@ function openDetails(start) {
   details.showModal();
 }
 
+const leftOutNote = () =>
+  el(
+    "p",
+    { class: "type-label" },
+    "Without PM2.5: its forecast was not right more often than yesterday's reading. ",
+    el("a", { href: "settings.html#accuracy" }, "See the results"),
+    ".",
+  );
+
 function content(view) {
   if (view === null || view.isExpired) {
     const title = view === null ? "No conditions yet" : "Expired, refresh";
@@ -185,6 +194,7 @@ function content(view) {
       toggle(),
     ),
     refresher.statusLine(),
+    view.leavesOutPm25 ? leftOutNote() : null,
     grid(view),
     el(
       "div",

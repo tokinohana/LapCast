@@ -1,5 +1,4 @@
-import { logRefresh } from "./core/accuracy.js";
-import { buildSnapshot } from "./core/snapshot.js";
+import { checkedSnapshot } from "./core/checked-snapshot.js";
 import { findPlace } from "./location.js";
 import { fetchResponses } from "./network.js";
 
@@ -16,10 +15,16 @@ export async function refresh({ storage, geolocation, fetch, clock = Date.now, t
 
   const { token, stationIds } = settings;
   const responses = await fetchResponses({ place, token, stationIds, fetch, timeoutMs });
-  const snapshot = buildSnapshot({ nowMs: clock(), place, responses, settings });
+  const { snapshot, log } = checkedSnapshot({
+    log: storage.loadAccuracyLog(),
+    nowMs: clock(),
+    place,
+    responses,
+    settings,
+  });
   if (snapshot === null) return { status: "failed", snapshot: previous };
 
   storage.saveSnapshot(snapshot);
-  storage.saveAccuracyLog(logRefresh(storage.loadAccuracyLog(), snapshot));
+  storage.saveAccuracyLog(log);
   return { status: "updated", snapshot };
 }

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { EMPTY_LOG } from "../src/core/accuracy.js";
 import { DEFAULT_SETTINGS, normaliseSettings } from "../src/core/settings.js";
 import { createStorage } from "../src/storage.js";
 
@@ -23,6 +24,7 @@ for (const [name, getStore] of Object.entries(UNAVAILABLE)) {
     const storage = createStorage(getStore);
     assert.equal(storage.loadSnapshot(), null);
     assert.deepEqual(storage.loadSettings(), DEFAULT_SETTINGS);
+    assert.deepEqual(storage.loadAccuracyLog(), EMPTY_LOG);
     assert.equal(storage.saveSettings(DEFAULT_SETTINGS), false);
   });
 }
@@ -30,6 +32,7 @@ for (const [name, getStore] of Object.entries(UNAVAILABLE)) {
 for (const text of [null, "", "{broken", "null", "[]", "42", '{"fetchedAt":"2027-01-10T05:40"}']) {
   test(`saved text ${text} starts as a first run`, () => {
     assert.equal(storageHolding(text).loadSnapshot(), null);
+    assert.deepEqual(storageHolding(text).loadAccuracyLog(), EMPTY_LOG);
     assert.deepEqual(storageHolding(text).loadSettings(), DEFAULT_SETTINGS);
   });
 }

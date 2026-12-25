@@ -15,6 +15,7 @@ const APP_FILES = [
   "./src/app.css",
   "./src/calendar-page.js",
   "./src/calendar-view.js",
+  "./src/core/accuracy.js",
   "./src/core/air.js",
   "./src/core/hour-list.js",
   "./src/core/hours.js",

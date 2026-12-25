@@ -67,7 +67,7 @@ The Android app does not call the webapp. It fetches from the same APIs itself, 
          10 s on the first run, when nothing is saved yet)
       -> fetch in parallel: weather, air forecast, station
       -> core computes NOW verdict and windows
-      -> save snapshot, redraw
+      -> save snapshot, add to the accuracy log, redraw
 
 Opening or returning skips the fetch if the snapshot is under 10 minutes old. A tap always fetches.
 
@@ -97,6 +97,11 @@ Written as Kotlin. The webapp uses plain objects with the same field names.
     NowVerdict(verdict, reason, validUntil?, station?)
     Window(start, end, verdict, penalty)
     Snapshot(fetchedAt, place, now, hours, windows)
+
+Webapp only, for the accuracy check (`RULES.md` section 9):
+
+    AccuracyLog(forecasts, readings, comparisons)
+    Comparison(station, measuredAt, actual, forecast, forecastVerdict, baseline)
 
 Pass the current time in as a parameter. Never read the clock inside the core.
 

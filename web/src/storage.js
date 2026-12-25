@@ -1,7 +1,9 @@
+import { EMPTY_LOG } from "./core/accuracy.js";
 import { normaliseSettings } from "./core/settings.js";
 
 const SNAPSHOT_KEY = "lapcast.snapshot.v1";
 const SETTINGS_KEY = "lapcast.settings.v1";
+const ACCURACY_KEY = "lapcast.accuracy.v1";
 const REFRESH_DUE_KEY = "lapcast.refresh-due.v1";
 
 const isSnapshot = (value) =>
@@ -11,6 +13,9 @@ const isSnapshot = (value) =>
   typeof value.basis?.runMinutes === "number" &&
   Array.isArray(value.hours) &&
   Array.isArray(value.windows);
+
+const isAccuracyLog = (value) =>
+  Object.keys(EMPTY_LOG).every((name) => Array.isArray(value?.[name]));
 
 // Takes a getter, because a browser that blocks storage throws on reading `localStorage` itself.
 export function createStorage(getStore = () => globalThis.localStorage) {
@@ -39,6 +44,11 @@ export function createStorage(getStore = () => globalThis.localStorage) {
       write(REFRESH_DUE_KEY, false);
       return write(SNAPSHOT_KEY, snapshot);
     },
+    loadAccuracyLog: () => {
+      const saved = read(ACCURACY_KEY);
+      return isAccuracyLog(saved) ? saved : EMPTY_LOG;
+    },
+    saveAccuracyLog: (log) => write(ACCURACY_KEY, log),
     loadSettings: () => normaliseSettings(read(SETTINGS_KEY)),
     // A new token, station or place only shows after a refresh, however fresh the data is.
     saveSettings: (settings) => {

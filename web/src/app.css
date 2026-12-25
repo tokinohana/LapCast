@@ -345,8 +345,10 @@ nav {
   gap: 0 var(--space-md);
 }
 
-/* Scrolls inside itself, so the day headings and the hour column can both stay in view. */
+/* Scrolls inside itself, so the day headings and the hour column can both stay in view.
+   Isolated, so those layers never cover the navigation bar. */
 .grid-scroll {
+  isolation: isolate;
   max-height: max(320px, calc(100dvh - 232px));
   margin: 0 calc(-1 * var(--space-xs));
   overflow: auto;

@@ -5,6 +5,7 @@
       "web/**",
       "scripts/**",
       "*.json",
+      "!web/.vercel",
       "!test-vectors.json",
       "!package-lock.json",
       "!web/src/tokens.css",

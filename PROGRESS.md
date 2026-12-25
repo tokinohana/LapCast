@@ -21,3 +21,4 @@
 - 2026-12-24, W4.3 done: Settings with running times, profile, PM2.5 limits, token, stations and manual place. Checked in the browser: a bad value is refused with a message, and a saved place led to a live refresh for Monas.
 - 2026-12-24, W4.4 (not done, waiting for the phone): widget preview built for 4x2 and 2x2, light and dark, all four verdicts. Sizes are placeholders (328x156 and 156x156) until measured on the Redmi. F1, F2 and F4 still need the phone check, then a week of use before W5.
 - 2026-12-24, hosting: the user chose Vercel. Added `web/vercel.json` (headers only, no build) and updated `ARCHITECTURE.md`. Not deployed yet.
+- 2026-12-25, deployed to https://lapcast.vercel.app from `web/` only. Checked live: pages, headers, a refresh for Monas without a token, and that docs, tests and `.env.local` are not served. Deploy again with `npx vercel@latest deploy --cwd web --prod`. The phone check (W4.4) is still open.

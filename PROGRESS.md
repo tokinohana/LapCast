@@ -49,3 +49,4 @@
 - 2026-12-25, found while checking the fonts at 200% text, both older than the fonts: "Remove" next to a station was cut off, now fixed. The widget preview cuts off words at that size, not fixed: noted at A3.1 in `PLAN.md`.
 - 2026-12-25, fonts went live, approved by the user: all 58 app files match the repo, and a test file, `PROGRESS.md` and `.env.local` are not served. In a clean desktop Chrome all four pages open offline with their fonts.
 - 2026-12-25, font changed by the user: Barlow Condensed, upright, replaces Newsreader Italic for the verdict, headlines and wordmark. The font test now checks for it instead of italics. `make check` passes with 377 tests. By the user's choice it was not checked in a browser, and `design/reference/` still shows Newsreader. Not live yet.
+- 2026-12-25, Barlow Condensed went live, approved by the user: all 58 app files match the repo, and the old Newsreader files, a test file, `PROGRESS.md` and `.env.local` are not served.

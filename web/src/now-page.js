@@ -1,26 +1,11 @@
-import { isFresh } from "./core/status.js";
-import { el, factorIcon, icon, verdictClass, verdictIcon } from "./dom.js";
+import { el, factorIcon, verdictClass, verdictIcon } from "./dom.js";
 import { renderNav } from "./nav.js";
 import { nowView } from "./now-view.js";
-import { refresh } from "./refresh.js";
-import { createStorage } from "./storage.js";
+import { createRefresher, plainPanel } from "./refresher.js";
 import { WORDS } from "./words.js";
 
-const EXPIRY_CHECK_MS = 15_000;
-
-const storage = createStorage();
 const main = document.querySelector("main");
-let refreshing = false;
-let lastStatus = null;
-
-function plainPanel(title, detail) {
-  return el(
-    "section",
-    { class: "panel panel-plain", "aria-label": "Verdict" },
-    el("h1", { class: "type-headline" }, title),
-    detail && el("p", { class: "type-label muted" }, detail),
-  );
-}
+const refresher = createRefresher(render);
 
 function verdictPanel({ verdict, startBy, reason, station, place, updated }) {
   return el(
@@ -39,32 +24,6 @@ function verdictPanel({ verdict, startBy, reason, station, place, updated }) {
 function topPanel(view) {
   if (view === null) return plainPanel("No conditions yet", null);
   return view.isExpired ? plainPanel("Expired, refresh", view.updated) : verdictPanel(view);
-}
-
-const refreshButton = () =>
-  el(
-    "button",
-    {
-      type: "button",
-      class: `button-primary type-title${refreshing ? " is-refreshing" : ""}`,
-      "aria-disabled": refreshing ? "true" : null,
-      on: { click: runRefresh },
-    },
-    icon("refresh"),
-    refreshing ? "Refreshing" : "Refresh",
-  );
-
-const alertLine = (...content) =>
-  el("p", { class: "alert type-label", role: "alert" }, icon("alert"), el("span", {}, ...content));
-
-function statusLine() {
-  if (refreshing || lastStatus === null || lastStatus === "updated") return null;
-  if (lastStatus === "failed") return alertLine("Refresh failed");
-  return alertLine(
-    "Your location is not available. ",
-    el("a", { href: "settings.html#place" }, "Enter a place in Settings"),
-    ".",
-  );
 }
 
 const tokenHint = (settings) =>
@@ -118,8 +77,8 @@ const nextSection = ({ next }) =>
     {},
     el("h2", { class: "type-title" }, "Next good window"),
     el(
-      "div",
-      { class: "next" },
+      "a",
+      { class: "next", href: "calendar.html" },
       el(
         "div",
         { class: "row-name" },
@@ -137,15 +96,16 @@ const nextSection = ({ next }) =>
   );
 
 function render() {
-  const snapshot = storage.loadSnapshot() ?? memorySnapshot;
-  const settings = storage.loadSettings();
+  const snapshot = refresher.loadSnapshot();
+  const settings = refresher.loadSettings();
   const view = snapshot && nowView({ snapshot, settings, nowMs: Date.now() });
-  const hadFocus = document.activeElement?.classList.contains("button-primary");
+  const focused = main.contains(document.activeElement) ? document.activeElement : null;
+  const focusTarget = [".button-primary", ".next"].find((selector) => focused?.matches(selector));
 
   const left = [
     topPanel(view),
-    refreshButton(),
-    statusLine(),
+    refresher.button(),
+    refresher.statusLine(),
     tokenHint(settings),
     issueLine(view),
   ];
@@ -154,44 +114,9 @@ function render() {
     el("div", { class: "column" }, ...left),
     el("div", { class: "column" }, ...right),
   );
-  // Redrawing replaces the button, which would drop keyboard focus.
-  if (hadFocus) main.querySelector(".button-primary").focus();
-}
-
-// Used when the browser blocks storage, so a refresh still shows its result.
-let memorySnapshot = null;
-
-async function runRefresh() {
-  if (refreshing) return;
-  refreshing = true;
-  render();
-  try {
-    const { status, snapshot } = await refresh({ storage, geolocation: navigator.geolocation });
-    lastStatus = status;
-    memorySnapshot = snapshot ?? memorySnapshot;
-  } catch {
-    lastStatus = "failed";
-  } finally {
-    refreshing = false;
-    render();
-  }
-}
-
-function refreshUnlessFresh() {
-  const snapshot = storage.loadSnapshot() ?? memorySnapshot;
-  const fresh = snapshot !== null && isFresh(snapshot, storage.loadSettings(), Date.now());
-  render();
-  if (!fresh || storage.isRefreshDue()) runRefresh();
+  // Redrawing replaces the controls, which would drop keyboard focus.
+  if (focusTarget) main.querySelector(focusTarget)?.focus();
 }
 
 renderNav("Now");
-refreshUnlessFresh();
-setInterval(() => {
-  if (!refreshing) render();
-}, EXPIRY_CHECK_MS);
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") refreshUnlessFresh();
-});
-window.addEventListener("pageshow", ({ persisted }) => {
-  if (persisted) refreshUnlessFresh();
-});
+refresher.start();

@@ -1,7 +1,7 @@
 import { HOUR, hourLookup, hourStartsBetween, isWorse, worstOf } from "./hours.js";
 import { toLocalTime, toMinutes } from "./time.js";
 
-const MAX_FORECAST_AGE = 12 * HOUR;
+export const MAX_FORECAST_AGE = 12 * HOUR;
 const MAX_VALIDITY = 2 * HOUR;
 
 function capWithoutStation({ verdict, reason }, stationValid) {

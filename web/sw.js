@@ -1,0 +1,94 @@
+// Lets the app open without internet. It keeps the app's own files only, never API requests:
+// their addresses hold the WAQI token, and old conditions must not look new.
+const CACHE = "lapcast-files-v1";
+const NETWORK_TIMEOUT_MS = 4_000;
+
+const APP_FILES = [
+  "./",
+  "./calendar.html",
+  "./icons/app-192.png",
+  "./icons/app-512.png",
+  "./icons/app.svg",
+  "./manifest.webmanifest",
+  "./settings.html",
+  "./src/app.css",
+  "./src/calendar-page.js",
+  "./src/calendar-view.js",
+  "./src/core/air.js",
+  "./src/core/hour-list.js",
+  "./src/core/hours.js",
+  "./src/core/limits.js",
+  "./src/core/missing.js",
+  "./src/core/now.js",
+  "./src/core/parse.js",
+  "./src/core/run-factors.js",
+  "./src/core/settings.js",
+  "./src/core/snapshot.js",
+  "./src/core/station.js",
+  "./src/core/status.js",
+  "./src/core/time.js",
+  "./src/core/verdict.js",
+  "./src/core/windows.js",
+  "./src/dom.js",
+  "./src/format.js",
+  "./src/icons.js",
+  "./src/location.js",
+  "./src/nav.js",
+  "./src/network.js",
+  "./src/now-page.js",
+  "./src/now-view.js",
+  "./src/offline.js",
+  "./src/refresh.js",
+  "./src/refresher.js",
+  "./src/settings-form.js",
+  "./src/settings-page.js",
+  "./src/storage.js",
+  "./src/tokens.css",
+  "./src/widget-preview-page.js",
+  "./src/widget-samples.js",
+  "./src/widget.js",
+  "./src/words.js",
+  "./widget-preview.html",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) =>
+        cache.addAll(APP_FILES.map((file) => new Request(file, { cache: "no-cache" }))),
+      )
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((names) =>
+        Promise.all(names.filter((name) => name !== CACHE).map((name) => caches.delete(name))),
+      )
+      .then(() => self.clients.claim()),
+  );
+});
+
+// The network goes first, so a new version is never hidden by an old copy.
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const response = await fetch(request, { signal: AbortSignal.timeout(NETWORK_TIMEOUT_MS) });
+    if (!response.ok) throw new Error("Unusable response");
+    await cache.put(request, response.clone());
+    return response;
+  } catch {
+    const saved = await cache.match(request, { ignoreSearch: true });
+    return saved ?? fetch(request);
+  }
+}
+
+self.addEventListener("fetch", (event) => {
+  const { method, url } = event.request;
+  const isOwnFile = new URL(url).origin === self.location.origin;
+  if (method === "GET" && isOwnFile) event.respondWith(networkFirst(event.request));
+});

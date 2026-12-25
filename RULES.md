@@ -121,6 +121,7 @@ If the station is valid and the model's PM2.5 for the current hour is at least 5
    - no candidates are left: show no window for that day
 5. The penalty only ranks windows. It never changes a verdict and is never shown.
 6. The next good window is the earliest best-of-day window that is GO. If no day has one, it is the earliest that is CAUTION. Windows that have started since the refresh do not count.
+7. The calendar and the next good window are expired when the forecast was fetched more than 12 hours ago, when the settings changed since the refresh, or when the clock reads more than 10 minutes before the refresh time. The calendar then shows "Expired, refresh", and the next good window shows "No data".
 
 ## 8. Time handling
 

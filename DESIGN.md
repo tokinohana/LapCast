@@ -29,6 +29,7 @@ colors:
     on-skip-tint: "#84190F"
     no-data-tint: "#E4E9EC"
     on-no-data-tint: "#44525D"
+    scrim: "#000000"
   dark:
     background: "#0D151B"
     surface: "#18232B"
@@ -54,6 +55,7 @@ colors:
     on-skip-tint: "#FFB8AF"
     no-data-tint: "#25313A"
     on-no-data-tint: "#ADBAC4"
+    scrim: "#000000"
 typography:
   verdict:
     fontFamily: Roboto
@@ -317,9 +319,9 @@ Short, factual, and never cheerful about bad air.
 
 **Next good window.** One line: day, time range and forecast verdict in its tint. Tapping it opens the calendar.
 
-**Calendar grid.** Days are columns, hours are rows. The hour column and day headings stay visible while scrolling. Each cell has an icon and its word, which may wrap to two lines. "Estimate" spans the first two days, and "Low confidence" spans the last three. The best window has the 2px outline. Hours outside the allowed ranges start collapsed behind "Show all hours".
+**Calendar grid.** Days are columns, hours are rows. The hour column and day headings stay visible while scrolling. Each cell has an icon and its word, which may wrap to two lines. "Estimate" spans the first two days, and "Low confidence" spans the last three. The best window has the 2px outline. Hours outside the allowed ranges start collapsed behind "Show all hours". Hours that are over say "Past", with no tint. A last row, "Best", names each day's best start time, or says "No good window" or "No data".
 
-**Factor details.** A bottom sheet on phones, a side panel on desktop. Lists all eight factors in the order used by `RULES.md` section 3, with value and verdict. Missing factors stay in the list as "No data".
+**Factor details.** A bottom sheet on phones, a side panel on desktop. Lists all eight factors in the order used by `RULES.md` section 3, with value and verdict. Missing factors stay in the list as "No data". The page behind it is dimmed with `scrim` at half strength.
 
 **Settings fields.** Label above, 1px outline, helper text below. Errors use the SKIP text colour, plus an icon and a sentence saying how to fix it. Profile is a two-option radio group.
 

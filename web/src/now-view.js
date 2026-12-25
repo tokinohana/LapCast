@@ -1,9 +1,10 @@
 import { runFactors } from "./core/run-factors.js";
-import { isExpired } from "./core/status.js";
+import { isExpired, isForecastExpired } from "./core/status.js";
 import { placeTime, toLocalTime, toMinutes } from "./core/time.js";
 import { nextWindow } from "./core/windows.js";
 import {
   clockOf,
+  confidenceOf,
   dayLabel,
   factorValue,
   formatNumber,
@@ -11,13 +12,13 @@ import {
   stationIssueText,
   stationLine,
   stationName,
+  updatedText,
 } from "./format.js";
 import { CURRENT_LOCATION } from "./location.js";
 import { WORDS } from "./words.js";
 
 const MAIN_FACTORS = ["pm25", "apparentTemp", "rainMm"];
 const WEATHER_FACTORS = ["thunderstorm", "apparentTemp", "rainMm"];
-const ESTIMATE_DAYS = 2;
 
 function missingReason(factors) {
   const isMissing = (name) => factors.find(({ factor }) => factor === name)?.verdict === "NO_DATA";
@@ -67,8 +68,8 @@ function factorRows({ now }, factors, showVerdicts) {
   return [...rows.filter(({ isReason }) => isReason), ...rows.filter(({ isReason }) => !isReason)];
 }
 
-function nextView(windows, now) {
-  const { window, reason } = nextWindow(windows, now);
+function nextView(windows, now, isOld) {
+  const { window, reason } = isOld ? { window: null, reason: "missing" } : nextWindow(windows, now);
   if (window === null) {
     const text = reason === "missing" ? NO_DATA_TEXT : "No good window";
     return { text, shortText: text.toLowerCase(), verdict: null, confidence: null };
@@ -79,15 +80,8 @@ function nextView(windows, now) {
     text: `${day} ${clockOf(window.start)} to ${clockOf(window.end)}`,
     shortText: `${day === "Today" || day === "Tomorrow" ? day.toLowerCase() : day} ${clockOf(window.start)}`,
     verdict: window.verdict,
-    confidence: daysAhead < ESTIMATE_DAYS ? "Estimate" : "Low confidence",
+    confidence: confidenceOf(daysAhead),
   };
-}
-
-function updatedText(fetchedAt, now) {
-  const day = dayLabel(fetchedAt, now);
-  return day === "Today"
-    ? `Updated ${clockOf(fetchedAt)}`
-    : `Updated ${day}, ${clockOf(fetchedAt)}`;
 }
 
 export function nowView({ snapshot, settings, nowMs }) {
@@ -109,6 +103,6 @@ export function nowView({ snapshot, settings, nowMs }) {
     updated: updatedText(snapshot.fetchedAt, now),
     runTitle: `This run, ${clockOf(snapshot.fetchedAt)} to ${clockOf(runEnd)}`,
     rows: factorRows(snapshot, factors, !expired),
-    next: nextView(snapshot.windows, now),
+    next: nextView(snapshot.windows, now, isForecastExpired(snapshot, settings, nowMs)),
   };
 }

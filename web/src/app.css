@@ -295,6 +295,7 @@ nav {
 .row-name {
   display: grid;
   flex: 1 1 96px;
+  overflow-wrap: break-word;
 }
 
 .row-value {
@@ -318,12 +319,215 @@ nav {
 }
 
 .next {
+  min-height: var(--space-touch);
+  color: inherit;
+  text-decoration: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
   margin-top: var(--space-sm);
+}
+
+/* Calendar */
+
+.calendar-header,
+.grid-scroll {
+  min-width: 0;
+}
+
+.calendar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-md);
+}
+
+/* Scrolls inside itself, so the day headings and the hour column can both stay in view. */
+.grid-scroll {
+  max-height: max(320px, calc(100dvh - 232px));
+  margin: 0 calc(-1 * var(--space-xs));
+  overflow: auto;
+}
+
+/* The minimum width grows with the font size, so large text scrolls instead of breaking. */
+.grid {
+  width: 100%;
+  min-width: 20rem;
+  border-spacing: var(--space-xs);
+  table-layout: fixed;
+}
+
+.grid thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-background);
+}
+
+.grid th,
+.grid td {
+  padding: 0;
+  text-align: center;
+}
+
+.grid tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 2.5rem;
+  background: var(--color-background);
+  text-align: left;
+}
+
+/* Paints the gaps between the headings too, so cells do not show through while scrolling. */
+.grid thead tr > * {
+  box-shadow: 0 0 0 var(--space-xs) var(--color-background);
+}
+
+.grid thead th {
+  height: 1.75rem;
+}
+
+.grid .confidence {
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.grid .gap-before > * {
+  padding-top: var(--space-md);
+}
+
+.grid tfoot th,
+.grid tfoot td {
+  height: var(--space-touch);
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 3.25rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--rounded-cell);
+}
+
+button.cell {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cell .icon,
+.cell .icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cell.tint-no-data {
+  border: 1px dashed var(--color-outline);
+}
+
+.cell-best {
+  border-color: var(--color-on-surface);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.sheet {
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--rounded-panel) var(--rounded-panel) 0 0;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.sheet::backdrop {
+  background: var(--color-scrim);
+  opacity: 0.5;
+}
+
+.sheet-content {
+  padding: var(--space-md);
+  padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom));
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.sheet .row {
+  min-height: var(--space-touch);
+}
+
+.button-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-touch);
+  height: var(--space-touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: sheet-up var(--motion-sheet-enter);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (min-width: 720px) {
+  .cell {
+    flex-direction: row;
+    gap: var(--space-xs);
+  }
+
+  .sheet {
+    width: 400px;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    border-radius: 0;
+  }
+
+  @keyframes sheet-up {
+    from {
+      transform: translateX(100%);
+    }
+  }
 }
 
 /* Settings */
@@ -404,6 +608,12 @@ nav {
   background: none;
   color: var(--color-action);
   cursor: pointer;
+}
+
+.calendar-header .button-text {
+  padding: 0;
+  text-align: left;
+  white-space: normal;
 }
 
 .stations {

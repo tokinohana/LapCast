@@ -57,12 +57,39 @@ function readIcons() {
   );
 }
 
+// A running track with the GO tick inside. The art stays within the middle 80%, because
+// Android cuts the icon to its own shape.
+const appIcon = ({ action, "on-action": onAction }) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="${action}"/><g fill="none" stroke="${onAction}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"><rect x="96" y="152" width="320" height="208" rx="104"/><path d="M208 258l34 34 64-72"/></g></svg>\n`;
+
+const manifest = ({ background, surface }) => ({
+  name: "LapCast",
+  short_name: "LapCast",
+  description: "Shows whether conditions suit a run.",
+  id: "/",
+  start_url: "./",
+  scope: "./",
+  display: "standalone",
+  background_color: background,
+  theme_color: surface,
+  icons: [192, 512].flatMap((size) =>
+    ["any", "maskable"].map((purpose) => ({
+      src: `icons/app-${size}.png`,
+      sizes: `${size}x${size}`,
+      type: "image/png",
+      purpose,
+    })),
+  ),
+});
+
 export function generatedFiles() {
   const tokens = JSON.parse(read("design/tokens.json"));
   return {
     "web/src/tokens.css": tokensCss(tokens),
     "web/src/words.js": jsModule("WORDS", tokens.words),
     "web/src/icons.js": jsModule("ICONS", readIcons()),
+    "web/icons/app.svg": appIcon(tokens.colors.light),
+    "web/manifest.webmanifest": `${JSON.stringify(manifest(tokens.colors.light), null, 2)}\n`,
   };
 }
 

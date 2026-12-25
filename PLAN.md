@@ -85,7 +85,7 @@ Follow `DESIGN.md` for layout, wording and components, and `design/mockups/` whe
 - **W4.2** Now screen with real data, light and dark.
 - **W4.3** Settings: token, station IDs, hours, run length, profile, limits, manual place.
 - **W4.4** Widget preview page: the 4x2 and 2x2 widgets, drawn at real size with only what `ARCHITECTURE.md` section 5 allows. Measure the real size from a screenshot of any 4x2 and 2x2 widget on the Redmi.
-  *Done when:* F1, F2 and F4 pass on the Redmi. **Use it for a week before starting W5.**
+  *Done when:* F1, F2 and F4 pass on the Redmi. **Use it for a week before starting W5.** On 25 December 2026 the user chose to skip the remaining phone checks for now and start W5. The phase gate still needs them.
 
 ## W5. Calendar
 

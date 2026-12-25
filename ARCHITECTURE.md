@@ -42,7 +42,8 @@ Deliberately left out: a backend, web frameworks, dependency injection framework
       reference/           Approved screenshots, made in W6.3
     scripts/               Generates tokens.css, words.js and icons.js from design/
     web/
-      *.html               One page per screen: index (Now), settings, widget-preview
+      *.html               One page per screen: index (Now), calendar, settings, widget-preview
+      sw.js                Saves the app files for offline use. A test checks its file list
       src/core/            Rules, windows, correction, API parsing. Pure functions.
       src/                 Screens, location, network, storage
       test/

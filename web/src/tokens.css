@@ -26,6 +26,7 @@
   --color-on-skip-tint: #84190F;
   --color-no-data-tint: #E4E9EC;
   --color-on-no-data-tint: #44525D;
+  --color-scrim: #000000;
   --rounded-cell: 6px;
   --rounded-control: 10px;
   --rounded-panel: 16px;
@@ -81,6 +82,7 @@
   --color-on-skip-tint: #FFB8AF;
   --color-no-data-tint: #25313A;
   --color-on-no-data-tint: #ADBAC4;
+  --color-scrim: #000000;
 }
 }
 
@@ -109,6 +111,7 @@
   --color-on-skip-tint: #84190F;
   --color-no-data-tint: #E4E9EC;
   --color-on-no-data-tint: #44525D;
+  --color-scrim: #000000;
 }
 
 .theme-dark {
@@ -136,6 +139,7 @@
   --color-on-skip-tint: #FFB8AF;
   --color-no-data-tint: #25313A;
   --color-on-no-data-tint: #ADBAC4;
+  --color-scrim: #000000;
 }
 
 .type-verdict {

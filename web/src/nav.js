@@ -2,6 +2,7 @@ import { el, icon } from "./dom.js";
 
 const PAGES = [
   { href: "./", name: "Now", icon: "nav-now" },
+  { href: "calendar.html", name: "Calendar", icon: "nav-calendar" },
   { href: "settings.html", name: "Settings", icon: "nav-settings" },
 ];
 

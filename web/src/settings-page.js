@@ -1,6 +1,6 @@
 import { limitsFor } from "./core/limits.js";
 import { el, icon } from "./dom.js";
-import { formatNumber } from "./format.js";
+import { formatNumber, stationCredits } from "./format.js";
 import { renderNav } from "./nav.js";
 import { formFromSettings, limitWarning, rangeWarning, readForm } from "./settings-form.js";
 import { createStorage } from "./storage.js";
@@ -136,9 +136,14 @@ function tokenField() {
   return el("div", {}, input, toggle);
 }
 
+function setStations(ids) {
+  form.stationIds = ids;
+  updateNotes();
+}
+
 function stationRow(id, index) {
   const change = (ids) => {
-    form.stationIds = ids;
+    setStations(ids);
     drawStations();
   };
   const swapped = () =>
@@ -159,8 +164,10 @@ function stationRow(id, index) {
       value: id,
       on: {
         input: (event) => {
-          form.stationIds = form.stationIds.map((current, position) =>
-            position === index ? event.target.value : current,
+          setStations(
+            form.stationIds.map((current, position) =>
+              position === index ? event.target.value : current,
+            ),
           );
         },
       },
@@ -194,7 +201,7 @@ function drawStations() {
 }
 
 const addStation = () => {
-  form.stationIds = [...form.stationIds, ""];
+  setStations([...form.stationIds, ""]);
   drawStations();
   document.querySelector("#stations li:last-child input").focus();
 };
@@ -339,7 +346,7 @@ main.replaceChildren(
   el(
     "p",
     { class: "type-label muted" },
-    "Forecasts: Open-Meteo and CAMS. Station readings: World Air Quality Index Project and Nafas. LapCast compares conditions with limits. It is not medical advice.",
+    `Forecasts: Open-Meteo and CAMS. Station readings: ${stationCredits(storage.loadSnapshot()?.now.station)}. LapCast compares conditions with limits. It is not medical advice.`,
   ),
 );
 renderNav("Settings");

@@ -1,5 +1,6 @@
 import { calendarView, hourDetails } from "./calendar-view.js";
 import { el, factorIcon, icon, verdictClass, verdictIcon } from "./dom.js";
+import { stationCredits } from "./format.js";
 import { renderNav } from "./nav.js";
 import { createRefresher, plainPanel } from "./refresher.js";
 import { WORDS } from "./words.js";
@@ -190,11 +191,7 @@ function content(view) {
       { class: "type-label muted" },
       el("p", {}, "Outlined: best window of the day"),
       el("p", {}, view.updated),
-      el(
-        "p",
-        {},
-        "Forecast: Open-Meteo and CAMS. Station: World Air Quality Index Project, Nafas.",
-      ),
+      el("p", {}, `Forecast: Open-Meteo and CAMS. Station: ${stationCredits(view.station)}.`),
     ),
   ];
 }

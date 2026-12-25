@@ -65,6 +65,8 @@ function forecastFor({ measuredAt }, place, forecasts) {
 }
 
 function baselineFor({ station, measuredAt }, readings) {
+  // Two stations without a name could be different ones.
+  if (station === null) return null;
   const sameStation = readings.filter((reading) => reading.station === station);
   return closestToADay(sameStation, (reading) => reading.measuredAt, measuredAt, BASELINE_AGE);
 }

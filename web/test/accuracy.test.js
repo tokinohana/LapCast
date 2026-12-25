@@ -116,6 +116,15 @@ test("another station is no baseline", () => {
   assert.deepEqual(comparisonsOf(other, snapshotAt(later(DAY_ONE, 24))), []);
 });
 
+test("stations without a name are not taken for the same station", () => {
+  const unnamed = { reading: { name: null } };
+  const comparisons = comparisonsOf(
+    snapshotAt(DAY_ONE, unnamed),
+    snapshotAt(later(DAY_ONE, 24), unnamed),
+  );
+  assert.deepEqual(comparisons, []);
+});
+
 test("a forecast for another place is not used", () => {
   const elsewhere = snapshotAt(DAY_ONE, { place: BANDUNG });
   assert.deepEqual(comparisonsOf(elsewhere, snapshotAt(later(DAY_ONE, 24))), []);

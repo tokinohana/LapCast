@@ -54,6 +54,13 @@ const SHORT_STATION_NAMES = { "The Pakubuwono Menteng": "Menteng" };
 
 export const stationName = ({ name }) => SHORT_STATION_NAMES[name] ?? name ?? "Unnamed station";
 
+const WAQI_CREDIT = "World Air Quality Index Project";
+
+export function stationCredits(station) {
+  const agencies = (station?.credits ?? []).filter((name) => name?.trim());
+  return [...new Set([WAQI_CREDIT, ...agencies])].join(", ");
+}
+
 // Rounded up, so a station just past the limit is never shown at the limit.
 export function stationIssueText(issue) {
   if (!issue) return null;

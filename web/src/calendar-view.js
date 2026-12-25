@@ -65,6 +65,7 @@ export function calendarView({ snapshot, settings, nowMs, showAll }) {
   return {
     isExpired: false,
     updated,
+    station: snapshot.now.station,
     days: days.map((day) => ({
       label: dateLabel(day.date),
       confidence: day.confidence,

@@ -43,3 +43,17 @@ export function isValidReading(reading, now) {
 
 export const chooseStation = (readings, now) =>
   readings.find((reading) => isValidReading(reading, now)) ?? null;
+
+// Explains why no station was used. A station in range says more than one that is too far.
+export function stationIssue(responses, readings, now) {
+  if (responses.length === 0 || chooseStation(readings, now) !== null) return null;
+  if (responses.some((response) => response?.data === "Invalid key")) {
+    return { kind: "tokenRejected" };
+  }
+  const located = readings.filter((reading) => !isMissing(reading.distanceKm));
+  const [nearest] = located.toSorted((a, b) => a.distanceKm - b.distanceKm);
+  if (nearest === undefined) return { kind: "noAnswer" };
+  const { name, distanceKm, measuredAt } = nearest;
+  const kind = distanceKm > MAX_DISTANCE_KM ? "tooFar" : "noRecentReading";
+  return { kind, name, distanceKm, measuredAt };
+}

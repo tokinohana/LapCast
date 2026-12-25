@@ -78,6 +78,9 @@ const tokenHint = (settings) =>
       )
     : null;
 
+const issueLine = (view) =>
+  view?.stationIssue ? el("p", { class: "type-label muted" }, view.stationIssue) : null;
+
 const factorRow = ({ factor, name, source, value, verdict, isReason }) =>
   el(
     "li",
@@ -139,7 +142,13 @@ function render() {
   const view = snapshot && nowView({ snapshot, settings, nowMs: Date.now() });
   const hadFocus = document.activeElement?.classList.contains("button-primary");
 
-  const left = [topPanel(view), refreshButton(), statusLine(), tokenHint(settings)];
+  const left = [
+    topPanel(view),
+    refreshButton(),
+    statusLine(),
+    tokenHint(settings),
+    issueLine(view),
+  ];
   const right = view === null ? [] : [runSection(view), nextSection(view)];
   main.replaceChildren(
     el("div", { class: "column" }, ...left),

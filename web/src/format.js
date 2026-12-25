@@ -34,6 +34,18 @@ const SHORT_STATION_NAMES = { "The Pakubuwono Menteng": "Menteng" };
 
 export const stationName = ({ name }) => SHORT_STATION_NAMES[name] ?? name ?? "Unnamed station";
 
+// Rounded up, so a station just past the limit is never shown at the limit.
+export function stationIssueText(issue) {
+  if (!issue) return null;
+  if (issue.kind === "tokenRejected")
+    return "WAQI did not accept your token. Check it in Settings.";
+  if (issue.kind === "noAnswer") return "No air station answered. Try again later.";
+  const name = stationName(issue);
+  return issue.kind === "tooFar"
+    ? `The closest station found is ${name}, ${Math.ceil(issue.distanceKm)} km away. Only stations within 10 km are used.`
+    : `${name} has no recent PM2.5 reading.`;
+}
+
 export function stationLine(station) {
   if (station === null) return "Estimate, no nearby station";
   const km = Math.round(station.distanceKm);

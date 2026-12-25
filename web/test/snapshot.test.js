@@ -145,3 +145,37 @@ test("on a clear morning only a valid station allows GO", () => {
     assert.deepEqual([now.verdict, now.reason], ["CAUTION", "noStation"], name);
   }
 });
+
+const issueWith = (changes, place = MONAS, nowMs = NOW_MS) =>
+  buildSnapshot({
+    nowMs,
+    place,
+    responses: { ...responses(), ...changes },
+    settings: SETTINGS,
+  }).now.stationIssue;
+
+test("a snapshot says why no station was used", () => {
+  const refused = { status: "error", data: "Invalid key" };
+  const unknown = { status: "error", data: "Unknown station" };
+  const bogor = { name: "Bogor", latitude: -6.6, longitude: 106.8 };
+
+  assert.equal(issueWith({}), null);
+  assert.equal(issueWith({ stations: [] }), null);
+  assert.deepEqual(issueWith({ stations: [refused, refused] }), { kind: "tokenRejected" });
+  assert.deepEqual(issueWith({ stations: [null, unknown] }), { kind: "noAnswer" });
+  assert.equal(issueWith({}, MONAS, NOW_MS + 3 * 3_600_000).kind, "noRecentReading");
+
+  const tooFar = issueWith({}, bogor);
+  assert.equal(tooFar.kind, "tooFar");
+  assert.equal(tooFar.name, "The Pakubuwono Menteng");
+  assertClose(tooFar.distanceKm, 46.1);
+});
+
+test("the nearest station explains the problem, whatever the order", () => {
+  const far = responses().stations[0];
+  far.data.city = { ...far.data.city, name: "Far", geo: [1.4, 104.1] };
+  const nowMs = NOW_MS + 3 * 3_600_000;
+  const issue = issueWith({ stations: [far, ...responses().stations] }, MONAS, nowMs);
+  assert.equal(issue.kind, "noRecentReading");
+  assert.equal(issue.name, "The Pakubuwono Menteng");
+});

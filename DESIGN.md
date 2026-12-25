@@ -294,6 +294,8 @@ Short, factual, and never cheerful about bad air.
 | Time of update | Updated 05:40 |
 | Verdict has expired | Expired, refresh |
 | Failed refresh | Refresh failed |
+| Station too far | The closest station found is Menteng, 14 km away. Only stations within 10 km are used. |
+| Token refused | WAQI did not accept your token. Check it in Settings. |
 | Every window is SKIP | No good window |
 | Days 1-2, days 3-5 | Estimate, Low confidence |
 
@@ -321,7 +323,7 @@ Short, factual, and never cheerful about bad air.
 
 **Settings fields.** Label above, 1px outline, helper text below. Errors use the SKIP text colour, plus an icon and a sentence saying how to fix it. Profile is a two-option radio group.
 
-**Widgets.** 4x2 shows verdict, start-by time, reason, PM2.5, feels-like temperature, rain, next window, station, update time and refresh. 2x2 shows only verdict, start-by time and reason. The whole widget is one solid verdict colour. Use only rows, columns, solid colours, rounded corners, system text and simple icons (`ARCHITECTURE.md` section 5).
+**Widgets.** 4x2 shows verdict, start-by time, reason, PM2.5, feels-like temperature, rain, next window, station, update time and refresh. Refresh is a plain icon in the top right corner, with no border or background of its own; PM2.5, feels-like temperature and rain sit at the bottom right. 2x2 shows only verdict, start-by time and reason. The whole widget is one solid verdict colour. Use only rows, columns, solid colours, rounded corners, system text and simple icons (`ARCHITECTURE.md` section 5).
 
 **Focus.** Every control shows a 2px outline in the action colour with a 2px gap. Inside a verdict panel, the outline uses the panel's text colour.
 

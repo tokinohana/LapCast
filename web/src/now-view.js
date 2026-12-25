@@ -8,6 +8,7 @@ import {
   factorValue,
   formatNumber,
   NO_DATA_TEXT,
+  stationIssueText,
   stationLine,
   stationName,
 } from "./format.js";
@@ -103,6 +104,7 @@ export function nowView({ snapshot, settings, nowMs }) {
     reason: expired ? null : reasonText(snapshot.now, factors, snapshot.basis.limits),
     shortReason: expired ? null : reasonText(snapshot.now, factors, null),
     station: stationLine(station),
+    stationIssue: expired ? null : stationIssueText(snapshot.now.stationIssue),
     place: snapshot.place.name === CURRENT_LOCATION ? null : `For ${snapshot.place.name}`,
     updated: updatedText(snapshot.fetchedAt, now),
     runTitle: `This run, ${clockOf(snapshot.fetchedAt)} to ${clockOf(runEnd)}`,

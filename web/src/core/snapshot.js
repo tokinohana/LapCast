@@ -3,7 +3,7 @@ import { hourList } from "./hour-list.js";
 import { HOUR } from "./hours.js";
 import { nowVerdict } from "./now.js";
 import { parseAir, parseStation, parseWeather } from "./parse.js";
-import { chooseStation, stationReading } from "./station.js";
+import { chooseStation, stationIssue, stationReading } from "./station.js";
 import { settingsBasis } from "./status.js";
 import { placeTime, toMinutes } from "./time.js";
 import { hourVerdict } from "./verdict.js";
@@ -61,6 +61,7 @@ export function buildSnapshot({ nowMs, place, responses, settings }) {
         hours,
       }),
       station,
+      stationIssue: stationIssue(responses.stations, readings, now),
     },
     hours: hours.map(({ start, verdict, reason, factors }) => ({
       start,

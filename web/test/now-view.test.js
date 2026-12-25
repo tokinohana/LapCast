@@ -184,3 +184,19 @@ test("a place other than the current location is named", () => {
   const here = { ...snapshotOf(), place: { ...MONAS, name: "Current location" } };
   assert.equal(nowView({ snapshot: here, settings: DEFAULT_SETTINGS, nowMs: NOW_MS }).place, null);
 });
+
+test("the reason for a missing station is explained in words", () => {
+  const issueText = (stationIssue) => {
+    const base = snapshotOf();
+    const snapshot = { ...base, now: { ...base.now, stationIssue } };
+    return nowView({ snapshot, settings: DEFAULT_SETTINGS, nowMs: NOW_MS }).stationIssue;
+  };
+  const station = { name: "The Pakubuwono Menteng", distanceKm: 10.2 };
+  assert.equal(issueText(null), null);
+  // Snapshots saved by the previous version have no such field.
+  assert.equal(issueText(undefined), null);
+  assert.match(issueText({ kind: "tokenRejected" }), /did not accept your token/);
+  assert.match(issueText({ kind: "noAnswer" }), /No air station answered/);
+  assert.match(issueText({ kind: "tooFar", ...station }), /Menteng, 11 km away/);
+  assert.match(issueText({ kind: "noRecentReading", ...station }), /^Menteng has no recent/);
+});

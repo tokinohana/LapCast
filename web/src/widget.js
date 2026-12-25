@@ -29,25 +29,24 @@ const valueLines = ({ rows }) =>
       .map(({ value }) => el("span", {}, value)),
   );
 
-const footer = ({ next, station, updated }) =>
+const refreshButton = () => el("div", { class: "widget-refresh" }, icon("refresh"));
+
+const detailLines = ({ next, station, updated }) =>
   el(
     "div",
-    { class: "widget-row widget-footer" },
-    el(
-      "div",
-      { class: "widget-column type-cell" },
-      el("span", {}, `Next: ${next.shortText}`),
-      el("span", {}, station),
-      el("span", {}, updated),
-    ),
-    el("div", { class: "widget-refresh" }, icon("refresh")),
+    { class: "widget-column type-cell" },
+    el("span", {}, `Next: ${next.shortText}`),
+    el("span", {}, station),
+    el("span", {}, updated),
   );
 
+const wideContent = (view) => [
+  el("div", { class: "widget-side" }, mainColumn(view, "wide"), detailLines(view)),
+  el("div", { class: "widget-side widget-side-end" }, refreshButton(), valueLines(view)),
+];
+
 export function widget(view, size) {
-  const content =
-    size === "wide"
-      ? [el("div", { class: "widget-row" }, mainColumn(view, size), valueLines(view)), footer(view)]
-      : [mainColumn(view, size)];
+  const content = size === "wide" ? wideContent(view) : [mainColumn(view, size)];
   return el(
     "div",
     { class: `widget widget-${size} solid-${verdictClass(view.verdict)}` },

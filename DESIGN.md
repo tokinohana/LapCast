@@ -323,7 +323,7 @@ Short, factual, and never cheerful about bad air.
 
 **Settings fields.** Label above, 1px outline, helper text below. Errors use the SKIP text colour, plus an icon and a sentence saying how to fix it. Profile is a two-option radio group.
 
-**Widgets.** 4x2 shows verdict, start-by time, reason, PM2.5, feels-like temperature, rain, next window, station, update time and refresh. Refresh is a plain icon in the top right corner, with no border or background of its own; PM2.5, feels-like temperature and rain sit at the bottom right. 2x2 shows only verdict, start-by time and reason. The whole widget is one solid verdict colour. Use only rows, columns, solid colours, rounded corners, system text and simple icons (`ARCHITECTURE.md` section 5).
+**Widgets.** 4x2 shows verdict, start-by time, reason, PM2.5, feels-like temperature, rain, next window, station, update time and refresh. Refresh is a plain icon in the top right corner, with no border or background of its own; PM2.5, feels-like temperature and rain sit at the bottom right. 2x2 shows only verdict, start-by time and reason. On the Redmi 4x2 measures 346x176dp and 2x2 measures 156x176dp. The whole widget is one solid verdict colour. Use only rows, columns, solid colours, rounded corners, system text and simple icons (`ARCHITECTURE.md` section 5).
 
 **Focus.** Every control shows a 2px outline in the action colour with a 2px gap. Inside a verdict panel, the outline uses the panel's text colour.
 

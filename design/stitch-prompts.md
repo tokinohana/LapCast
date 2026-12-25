@@ -136,7 +136,7 @@ Content:
 Use only rows, columns, solid colours, rounded corners, system font text and simple one-colour icons. No shadows, gradients, transparency, charts or overlapping elements.
 ```
 
-The sizes are placeholders. W4.4 replaces them with real measurements from the Redmi.
+The sizes in this prompt were placeholders. The real ones, measured on the Redmi, are in `design/tokens.json`: 346x176 and 156x176.
 
 ## 8. Dark theme and desktop
 

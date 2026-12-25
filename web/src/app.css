@@ -448,6 +448,8 @@ nav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
+  min-width: 0;
+  overflow-x: auto;
 }
 
 .previews {

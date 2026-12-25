@@ -33,7 +33,7 @@ document
     el(
       "p",
       { class: "type-label muted" },
-      "The Android widget at 4x2 and 2x2. The sizes are placeholders until they are measured on the phone.",
+      "The Android widget at 4x2 and 2x2. Sizes are measured from the Redmi home screen.",
     ),
     el(
       "div",

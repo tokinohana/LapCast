@@ -1,5 +1,24 @@
+# Dependencies
 node_modules/
-.DS_Store
-.claude/settings.local.json
-.vercel/
+
+# Secrets
 .env*
+*.pem
+*.key
+
+# Hosting
+.vercel/
+
+# Claude Code
+CLAUDE.md
+.claude/
+
+# Logs and test output
+*.log
+coverage/
+
+# Editors and system files
+.DS_Store
+.idea/
+.vscode/
+*.swp

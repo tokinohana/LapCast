@@ -324,7 +324,7 @@ Short, factual, and never cheerful about bad air.
 
 **Factor details.** A bottom sheet on phones, a side panel on desktop. Lists all eight factors in the order used by `RULES.md` section 3, with value and verdict. Missing factors stay in the list as "No data". The page behind it is dimmed with `scrim` at half strength.
 
-**Settings fields.** Label above, 1px outline, helper text below. Errors use the SKIP text colour, plus an icon and a sentence saying how to fix it. Profile is a two-option radio group.
+**Settings fields.** Label above, 1px outline, helper text below. Errors use the SKIP text colour, plus an icon and a sentence saying how to fix it. Profile is a row of joined buttons, strictest first: Sensitive, Standard. The chosen one is filled with the action colour. Underneath it is still a radio group.
 
 **Forecast accuracy.** The last section in Settings, below Save, because nothing in it can be changed. Shows the number of comparisons, then "12 of 30" counts in plain rows. No percentages, charts or verdict colours. One sentence says what it means for the calendar. When PM2.5 is left out, the calendar says so above the grid and links here.
 

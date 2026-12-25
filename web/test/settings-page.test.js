@@ -100,3 +100,16 @@ test("the credits name the agency of the station in use", () => {
 test("the accuracy section says how many comparisons there are", () => {
   assert.match(byId("accuracy").text, /0 of 30/);
 });
+
+test("the profiles go from strictest to loosest, and the chosen one is saved", () => {
+  const radios = byId("profile")
+    .all()
+    .filter(({ attributes }) => attributes.type === "radio");
+  assert.deepEqual(
+    radios.map(({ attributes }) => attributes.value),
+    ["sensitive", "standard"],
+  );
+  radios[0].fire("change", "sensitive");
+  save();
+  assert.equal(JSON.parse(saved.get("lapcast.settings.v1")).profile, "sensitive");
+});

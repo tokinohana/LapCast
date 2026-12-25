@@ -9,8 +9,8 @@ import { createStorage } from "./storage.js";
 
 const HOURS = Array.from({ length: 25 }, (_, hour) => `${String(hour).padStart(2, "0")}:00`);
 const PROFILES = [
-  { value: "standard", name: "Standard" },
   { value: "sensitive", name: "Sensitive" },
+  { value: "standard", name: "Standard" },
 ];
 
 const storage = createStorage();
@@ -99,7 +99,7 @@ const rangeFields = (index, name) =>
 const profileChoice = ({ value, name }) =>
   el(
     "label",
-    { class: "choice type-body" },
+    { class: "segment type-body" },
     el("input", {
       type: "radio",
       name: "profile",
@@ -107,7 +107,7 @@ const profileChoice = ({ value, name }) =>
       checked: form.profile === value,
       on: { change: set("profile") },
     }),
-    name,
+    el("span", { class: "segment-name" }, name),
   );
 
 function tokenField() {
@@ -293,7 +293,7 @@ main.replaceChildren(
       "Profile",
       el(
         "div",
-        { role: "radiogroup", "aria-labelledby": "profile-title" },
+        { class: "segments", role: "radiogroup", "aria-labelledby": "profile-title" },
         ...PROFILES.map(profileChoice),
       ),
       el("p", { class: "type-label muted" }, "Sensitive uses stricter air limits."),

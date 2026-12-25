@@ -206,3 +206,64 @@ test("a storm is described for the hour, not for a run", () => {
   assert.equal(stormValue("CAUTION"), "Near this hour");
   assert.equal(stormValue("GO"), "None");
 });
+
+// Every hour is SKIP for PM2.5 alone.
+const dirtySnapshot = (changes) =>
+  snapshotOf({
+    hours: snapshotOf().hours.map(({ start }) => ({
+      start,
+      verdict: "SKIP",
+      reason: "pm25",
+      factors: [
+        { factor: "thunderstorm", value: 1, verdict: "GO" },
+        { factor: "pm25", value: 80, verdict: "SKIP" },
+        { factor: "apparentTemp", value: 27, verdict: "GO" },
+        { factor: "rainMm", value: 0, verdict: "GO" },
+      ],
+    })),
+    ...changes,
+  });
+
+test("a calendar without PM2.5 judges the rest, and says so", () => {
+  const viewWith = (changes) =>
+    calendarView({
+      snapshot: dirtySnapshot(changes),
+      settings: DEFAULT_SETTINGS,
+      nowMs: NOW_MS,
+      showAll: false,
+    });
+  assert.equal(viewWith({}).leavesOutPm25, false);
+  assert.equal(verdictsAt(viewWith({}), "06:00")[0], "SKIP");
+
+  const view = viewWith({ leavesOutPm25: true });
+  assert.equal(view.leavesOutPm25, true);
+  assert.deepEqual(verdictsAt(view, "06:00"), ["GO", "GO", "GO", "GO", "NO_DATA"]);
+});
+
+test("details without PM2.5 leave its row out and say so", () => {
+  const snapshot = dirtySnapshot({ leavesOutPm25: true });
+  const { verdict, confidence, rows } = hourDetails(snapshot, "2026-12-25T06:00");
+  assert.equal(verdict, "GO");
+  assert.equal(confidence, "Estimate, without PM2.5");
+  assert.equal(rows.length, 7);
+  assert.ok(rows.every(({ factor }) => factor !== "pm25"));
+});
+
+test("an hour with a measured PM2.5 keeps it", () => {
+  const station = { name: "Menteng", distanceKm: 7 };
+  const now = { ...snapshotOf().now, station };
+  const snapshot = dirtySnapshot({ leavesOutPm25: true, now });
+  const measured = hourDetails(snapshot, "2026-12-24T05:00");
+  assert.deepEqual([measured.verdict, measured.confidence], ["SKIP", "Estimate"]);
+  assert.equal(measured.rows.length, 8);
+  assert.equal(hourDetails(snapshot, "2026-12-24T06:00").verdict, "GO");
+});
+
+test("the next good window says when PM2.5 is left out", () => {
+  const nextWith = (changes) =>
+    nowView({ snapshot: snapshotOf(changes), settings: DEFAULT_SETTINGS, nowMs: NOW_MS }).next;
+  assert.equal(nextWith({}).confidence, "Estimate");
+  const { confidence, shortText } = nextWith({ leavesOutPm25: true });
+  assert.equal(confidence, "Estimate, without PM2.5");
+  assert.equal(shortText, "today 06:00, without PM2.5");
+});

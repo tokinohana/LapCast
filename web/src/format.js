@@ -29,6 +29,8 @@ const ESTIMATE_DAYS = 2;
 export const confidenceOf = (daysAhead) =>
   daysAhead < ESTIMATE_DAYS ? "Estimate" : "Low confidence";
 
+export const withoutPm25Text = (text) => `${text}, without PM2.5`;
+
 export function updatedText(fetchedAt, now) {
   const day = dayLabel(fetchedAt, now);
   return day === "Today"

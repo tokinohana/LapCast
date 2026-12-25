@@ -1,4 +1,5 @@
 import { pm25FromNow } from "./air.js";
+import { calendarHours } from "./calendar-hours.js";
 import { hourList } from "./hour-list.js";
 import { HOUR } from "./hours.js";
 import { nowVerdict } from "./now.js";
@@ -30,7 +31,7 @@ const judged = (limits) => (hour) => ({
 });
 
 // Returns null when neither forecast can be read, so the caller keeps its old snapshot.
-export function buildSnapshot({ nowMs, place, responses, settings }) {
+export function buildSnapshot({ nowMs, place, responses, settings, leavesOutPm25 = false }) {
   const weather = parseWeather(responses.weather);
   const air = parseAir(responses.air);
   const utcOffsetSeconds = (weather ?? air)?.utcOffsetSeconds;
@@ -52,6 +53,7 @@ export function buildSnapshot({ nowMs, place, responses, settings }) {
     utcOffsetSeconds,
     place,
     basis,
+    leavesOutPm25,
     now: {
       ...nowVerdict({
         now,
@@ -73,9 +75,9 @@ export function buildSnapshot({ nowMs, place, responses, settings }) {
       now,
       runMinutes,
       allowedRanges,
-      pm25SkipLimit: limits.pm25.skip,
+      pm25SkipLimit: leavesOutPm25 ? null : limits.pm25.skip,
       days: CALENDAR_DAYS,
-      hours,
+      hours: calendarHours({ fetchedAt: now, now: { station }, leavesOutPm25, hours }),
     }),
   };
 }

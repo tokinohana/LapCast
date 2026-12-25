@@ -96,12 +96,14 @@ Written as Kotlin. The webapp uses plain objects with the same field names.
     HourVerdict(start, verdict, reason, factors)
     NowVerdict(verdict, reason, validUntil?, station?)
     Window(start, end, verdict, penalty)
-    Snapshot(fetchedAt, place, now, hours, windows)
+    Snapshot(fetchedAt, place, now, hours, windows, leavesOutPm25)
 
 Webapp only, for the accuracy check (`RULES.md` section 9):
 
     AccuracyLog(forecasts, readings, comparisons)
     Comparison(station, measuredAt, actual, forecast, forecastVerdict, baseline)
+
+`leavesOutPm25` is true while the calendar runs without the PM2.5 forecast (`RULES.md` section 10). `hours` always keep their PM2.5: the NOW verdict and the log need it.
 
 Pass the current time in as a parameter. Never read the clock inside the core.
 

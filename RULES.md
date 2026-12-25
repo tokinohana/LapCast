@@ -143,3 +143,17 @@ Only the webapp keeps this log (`SPEC.md` F5). It never changes a verdict by its
 6. Each station and hour counts once, however often the app is refreshed.
 7. A comparison keeps the PM2.5 values, not their bands, so it can be judged again if the limits change.
 8. Forecasts and readings are dropped once they are too old to be used. The newest 1,000 comparisons are kept.
+9. **Bands.** The forecast, the baseline and the reading are each judged by PM2.5 alone, against the user's current limits (section 1). A forecast or baseline is right when its band equals the band of the reading.
+10. A "Likely good" hour is a comparison whose saved forecast verdict is GO. It turned out SKIP when the reading's band is SKIP. Only PM2.5 can be checked afterwards, so a storm or rain does not count here.
+11. From 30 comparisons on, the forecast must have been right **more often** than the baseline. Equal is not enough. If it was not, section 10 applies. This is worked out again at every refresh, so PM2.5 returns if the forecast improves.
+
+## 10. Calendar without PM2.5
+
+Applies only while section 9 rule 11 says so.
+
+1. The PM2.5 forecast is left out of the calendar hours, the best windows and the next good window. The verdict of an hour comes from the other factors, so missing PM2.5 no longer makes it NO DATA.
+2. All other factors stay, including ozone: the check says nothing about them.
+3. The penalty in section 7 loses its PM2.5 part.
+4. The current hour keeps its PM2.5 if a valid station measured it. That is not a forecast.
+5. The NOW verdict does not change. It still uses PM2.5 for every hour of the run.
+6. The calendar and the next good window must say that PM2.5 is left out.

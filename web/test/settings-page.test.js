@@ -96,3 +96,7 @@ test("the credits name the agency of the station in use", () => {
   assert.match(main.text, /World Air Quality Index Project, BMKG\./);
   assert.doesNotMatch(main.text, /Nafas/);
 });
+
+test("the accuracy section says how many comparisons there are", () => {
+  assert.match(byId("accuracy").text, /0 of 30/);
+});

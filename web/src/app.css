@@ -219,6 +219,11 @@ nav {
   height: 20px;
 }
 
+.results,
+.results dd {
+  margin: 0;
+}
+
 /* Buttons and messages */
 
 .button-primary {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { EMPTY_LOG, logRefresh } from "../src/core/accuracy.js";
+import { accuracySummary, EMPTY_LOG, logRefresh } from "../src/core/accuracy.js";
 import { toLocalTime, toMinutes } from "../src/core/time.js";
 
 const HOUR = 60;
@@ -190,4 +190,80 @@ test("the newest 1,000 comparisons are kept", () => {
   assert.equal(kept.length, 1000);
   assert.equal(kept[0].measuredAt, "2026-01-01T01:00");
   assert.equal(kept.at(-1).measuredAt, "2027-01-11T05:40");
+});
+
+const LIMITS = { caution: 35.5, skip: 55.5 };
+const GOOD = 10;
+const BAD = 80;
+const repeat = (count, comparison) => Array.from({ length: count }, () => comparison);
+const compared = (actual, forecast, baseline, forecastVerdict = "GO") => ({
+  station: "Menteng",
+  measuredAt: DAY_ONE,
+  actual,
+  forecast,
+  forecastVerdict,
+  baseline,
+});
+
+test("hit rates compare bands, not values", () => {
+  const summary = accuracySummary(
+    [compared(36, 54, 34), compared(35.49, 0, 35.5), compared(90, 60, 200, "SKIP")],
+    LIMITS,
+  );
+  assert.equal(summary.count, 3);
+  assert.equal(summary.forecastRight, 3);
+  assert.equal(summary.baselineRight, 1);
+});
+
+test("changed limits judge old comparisons again", () => {
+  const comparisons = [compared(20, 10, 25)];
+  assert.equal(accuracySummary(comparisons, LIMITS).forecastRight, 1);
+  const stricter = accuracySummary(comparisons, { caution: 15, skip: 35.5 });
+  assert.deepEqual([stricter.forecastRight, stricter.baselineRight], [0, 1]);
+});
+
+test("Likely good hours that turned out SKIP are counted", () => {
+  const { likelyGood, likelyGoodSkipped } = accuracySummary(
+    [
+      compared(BAD, GOOD, GOOD),
+      compared(40, GOOD, GOOD),
+      compared(GOOD, GOOD, GOOD),
+      compared(BAD, GOOD, GOOD, "CAUTION"),
+      compared(BAD, BAD, GOOD, "SKIP"),
+    ],
+    LIMITS,
+  );
+  assert.deepEqual([likelyGood, likelyGoodSkipped], [3, 1]);
+});
+
+test("PM2.5 is left out from 30 comparisons, unless the forecast beats the baseline", () => {
+  const tie = compared(GOOD, GOOD, GOOD);
+  const forecastWins = compared(GOOD, GOOD, BAD);
+  const baselineWins = compared(GOOD, BAD, GOOD);
+  const leavesOut = (...comparisons) => accuracySummary(comparisons.flat(), LIMITS).leavesOutPm25;
+  assert.equal(leavesOut([]), false);
+  assert.equal(leavesOut(repeat(29, baselineWins)), false);
+  assert.equal(leavesOut(repeat(30, baselineWins)), true);
+  assert.equal(leavesOut(repeat(30, tie)), true);
+  assert.equal(leavesOut(repeat(29, tie), forecastWins), false);
+  assert.equal(leavesOut(repeat(28, tie), forecastWins, baselineWins), true);
+});
+
+test("while PM2.5 is left out, the log keeps its forecast and the verdict that was shown", () => {
+  const snapshot = snapshotAt(DAY_ONE, { base: BAD, verdict: "SKIP" });
+  const hours = snapshot.hours.map((hour) => ({
+    ...hour,
+    reason: "pm25",
+    factors: [
+      { factor: "thunderstorm", value: 1, verdict: "GO" },
+      { factor: "pm25", value: BAD, verdict: "SKIP" },
+      { factor: "apparentTemp", value: 27, verdict: "GO" },
+      { factor: "rainMm", value: 0, verdict: "GO" },
+    ],
+  }));
+  const loggedHour = (changes) =>
+    logRefresh(EMPTY_LOG, { ...snapshot, hours, ...changes }).forecasts[0].hours[0];
+  const { verdict, pm25 } = loggedHour({ leavesOutPm25: true });
+  assert.deepEqual([verdict, pm25], ["GO", BAD]);
+  assert.equal(loggedHour({}).verdict, "SKIP");
 });

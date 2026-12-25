@@ -1,7 +1,9 @@
+import { calendarHours } from "./calendar-hours.js";
 import { HOUR } from "./hours.js";
 import { isMissing } from "./missing.js";
 import { distanceKm } from "./station.js";
 import { toMinutes } from "./time.js";
+import { pm25Band } from "./verdict.js";
 
 const DAY = 24 * HOUR;
 const FORECAST_AGE = { min: 18 * HOUR, max: 30 * HOUR };
@@ -10,6 +12,7 @@ const MAX_PLACE_DISTANCE_KM = 10;
 // A reading can arrive this long after it was measured, and still needs its forecast and baseline.
 const MAX_READING_DELAY = 2 * HOUR;
 const MAX_COMPARISONS = 1000;
+const NEEDED_COMPARISONS = 30;
 
 export const EMPTY_LOG = Object.freeze({ forecasts: [], readings: [], comparisons: [] });
 
@@ -23,7 +26,9 @@ const isSameHour = (a, b) =>
   a.station === b.station && hourOf(a.measuredAt) === hourOf(b.measuredAt);
 
 // Only the hours a later reading could be compared with.
-function forecastToLog({ fetchedAt, place, hours }) {
+function forecastToLog(snapshot) {
+  const { fetchedAt, place, hours } = snapshot;
+  const shown = calendarHours(snapshot);
   const made = toMinutes(fetchedAt);
   const isComparable = ({ start }) =>
     toMinutes(start) + HOUR > made + FORECAST_AGE.min &&
@@ -34,13 +39,12 @@ function forecastToLog({ fetchedAt, place, hours }) {
     latitude,
     longitude,
     hours: hours
-      .filter(isComparable)
-      .map(({ start, verdict, factors }) => ({
+      .map(({ start, factors }, index) => ({
         start,
-        verdict,
+        verdict: shown[index].verdict,
         pm25: factors.find(({ factor }) => factor === "pm25").value,
       }))
-      .filter(({ pm25 }) => !isMissing(pm25)),
+      .filter((hour) => isComparable(hour) && !isMissing(hour.pm25)),
   };
 }
 
@@ -102,5 +106,26 @@ export function logRefresh(log, snapshot) {
     comparisons: [...log.comparisons, comparison]
       .filter((entry) => entry !== null)
       .slice(-MAX_COMPARISONS),
+  };
+}
+
+export function accuracySummary(comparisons, pm25Limits) {
+  const bandOf = (value) => pm25Band(value, pm25Limits);
+  const countWhere = (matches) => comparisons.filter(matches).length;
+  const isLikelyGood = ({ forecastVerdict }) => forecastVerdict === "GO";
+
+  const count = comparisons.length;
+  const forecastRight = countWhere(({ actual, forecast }) => bandOf(actual) === bandOf(forecast));
+  const baselineRight = countWhere(({ actual, baseline }) => bandOf(actual) === bandOf(baseline));
+  return {
+    count,
+    needed: NEEDED_COMPARISONS,
+    forecastRight,
+    baselineRight,
+    likelyGood: countWhere(isLikelyGood),
+    likelyGoodSkipped: countWhere(
+      (comparison) => isLikelyGood(comparison) && bandOf(comparison.actual) === "SKIP",
+    ),
+    leavesOutPm25: count >= NEEDED_COMPARISONS && forecastRight <= baselineRight,
   };
 }

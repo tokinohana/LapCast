@@ -2,7 +2,7 @@ import { isMissing } from "./missing.js";
 
 const STORM_CODES = [95, 96, 97, 99];
 const LIMITED_FACTORS = ["pm25", "ozone", "apparentTemp", "rainMm", "gustKmh", "rainProb", "uv"];
-const REQUIRED_CONDITIONS = ["pm25", "apparentTemp", "rainMm", "weatherCode"];
+const REQUIRED_FACTORS = ["thunderstorm", "pm25", "apparentTemp", "rainMm"];
 
 export const isStorm = (weatherCode) => STORM_CODES.includes(weatherCode);
 
@@ -13,6 +13,9 @@ function limitVerdict(value, { caution, skip }) {
   if (value >= caution) return "CAUTION";
   return "GO";
 }
+
+// The verdict PM2.5 would give by itself.
+export const pm25Band = (value, limits) => limitVerdict(truncateToOneDecimal(value), limits);
 
 function limitedFactor(factor, rawValue, limits) {
   if (isMissing(rawValue)) return { factor, value: null, verdict: "NO_DATA" };
@@ -34,13 +37,14 @@ function thunderstormFactor(weatherCode, adjacentStorm) {
   };
 }
 
-function overallVerdict(factors, conditions) {
+function overallVerdict(factors) {
   // Factors are in tie-break order, so the first match is the reason.
   const firstWith = (verdict) => factors.find((result) => result.verdict === verdict);
 
   const skip = firstWith("SKIP");
   if (skip) return { verdict: "SKIP", reason: skip.factor };
-  if (REQUIRED_CONDITIONS.some((name) => isMissing(conditions[name]))) {
+  // By value, because a storm nearby gives a verdict even when the hour's own code is missing.
+  if (factors.some(({ factor, value }) => REQUIRED_FACTORS.includes(factor) && value === null)) {
     return { verdict: "NO_DATA", reason: "missing" };
   }
   const caution = firstWith("CAUTION");
@@ -53,5 +57,10 @@ export function hourVerdict(conditions, limits, adjacentStorm) {
     thunderstormFactor(conditions.weatherCode, adjacentStorm),
     ...LIMITED_FACTORS.map((factor) => limitedFactor(factor, conditions[factor], limits[factor])),
   ];
-  return { ...overallVerdict(factors, conditions), factors };
+  return { ...overallVerdict(factors), factors };
+}
+
+export function withoutPm25(hour) {
+  const factors = hour.factors.filter(({ factor }) => factor !== "pm25");
+  return { ...hour, ...overallVerdict(factors), factors };
 }

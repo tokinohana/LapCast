@@ -1,4 +1,6 @@
-import { limitsFor } from "./core/limits.js";
+import { accuracyView } from "./accuracy-view.js";
+import { accuracySummary } from "./core/accuracy.js";
+import { limitsFor, limitsWith } from "./core/limits.js";
 import { el, icon } from "./dom.js";
 import { formatNumber, stationCredits } from "./format.js";
 import { renderNav } from "./nav.js";
@@ -215,6 +217,30 @@ function updateNotes() {
   showNote("save-status", null);
 }
 
+function drawAccuracy() {
+  const { comparisons } = storage.loadAccuracyLog();
+  const { pm25 } = limitsWith(storage.loadSettings());
+  const { progress, rows, conclusion } = accuracyView(accuracySummary(comparisons, pm25));
+  document
+    .getElementById("accuracy-results")
+    .replaceChildren(
+      el("p", { class: "type-body" }, progress),
+      el(
+        "dl",
+        { class: "results" },
+        ...rows.map(({ name, value }) =>
+          el(
+            "div",
+            { class: "row" },
+            el("dt", { class: "row-name type-body" }, name),
+            el("dd", { class: "row-value type-value" }, value),
+          ),
+        ),
+      ),
+      el("p", { class: "type-label muted" }, conclusion),
+    );
+}
+
 const ERROR_NOTES = {
   allowedRanges: { note: "range-error", control: "range-0-start" },
   runMinutes: { note: "run-error", control: "run-minutes" },
@@ -235,6 +261,8 @@ function save(event) {
     return;
   }
   const saved = storage.saveSettings(settings);
+  // Results are judged with the saved limits.
+  drawAccuracy();
   if (saved) showNote("save-status", "Saved. The Now screen will refresh.", "go");
   else showNote("save-status", "Not saved. This browser blocks storage.", "skip");
 }
@@ -342,6 +370,7 @@ main.replaceChildren(
       note("save-status"),
     ),
   ),
+  section("accuracy", "Forecast accuracy", el("div", { id: "accuracy-results", class: "field" })),
   el("p", {}, el("a", { href: "widget-preview.html", class: "type-body" }, "Widget preview")),
   el(
     "p",
@@ -352,5 +381,6 @@ main.replaceChildren(
 renderNav("Settings");
 drawStations();
 updateNotes();
+drawAccuracy();
 // The page is drawn by script, so a link such as #station has to be followed here.
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

@@ -1,3 +1,4 @@
+import { calendarHours, isMeasuredHour, usesPm25 } from "./core/calendar-hours.js";
 import { hourLookup } from "./core/hours.js";
 import { isForecastExpired } from "./core/status.js";
 import { clockToMinutes, placeTime, toLocalTime, toMinutes } from "./core/time.js";
@@ -10,6 +11,7 @@ import {
   NO_DATA_TEXT,
   stationName,
   updatedText,
+  withoutPm25Text,
 } from "./format.js";
 import { WORDS } from "./words.js";
 
@@ -44,7 +46,7 @@ export function calendarView({ snapshot, settings, nowMs, showAll }) {
   if (isForecastExpired(snapshot, settings, nowMs)) return { isExpired: true, updated };
 
   const nowMinutes = toMinutes(now);
-  const hourAt = hourLookup(snapshot.hours);
+  const hourAt = hourLookup(calendarHours(snapshot));
   // Counted from the refresh, so a day never gains confidence just because the clock moved.
   const days = snapshot.windows
     .map((day, daysAhead) => ({ ...day, confidence: confidenceOf(daysAhead) }))
@@ -66,6 +68,7 @@ export function calendarView({ snapshot, settings, nowMs, showAll }) {
     isExpired: false,
     updated,
     station: snapshot.now.station,
+    leavesOutPm25: snapshot.leavesOutPm25 === true,
     days: days.map((day) => ({
       label: dateLabel(day.date),
       confidence: day.confidence,
@@ -81,18 +84,18 @@ export function calendarView({ snapshot, settings, nowMs, showAll }) {
 
 export function hourDetails(snapshot, start) {
   const minutes = toMinutes(start);
-  const { verdict, reason, factors = [] } = hourLookup(snapshot.hours)(minutes);
+  const { verdict, reason, factors = [] } = hourLookup(calendarHours(snapshot))(minutes);
   const daysAhead = snapshot.windows.findIndex(({ date }) => date === dateOf(start));
   const { station } = snapshot.now;
-  const isMeasured = (factor) =>
-    factor === "pm25" &&
-    station !== null &&
-    start.slice(0, "YYYY-MM-DDTHH".length) === snapshot.fetchedAt.slice(0, "YYYY-MM-DDTHH".length);
+  const isMeasured = (factor) => factor === "pm25" && isMeasuredHour(snapshot, start);
+  const hasPm25 = usesPm25(snapshot, start);
+  const confidence = confidenceOf(daysAhead);
+  const listed = Object.entries(WORDS.factors).filter(([factor]) => factor !== "pm25" || hasPm25);
   return {
     title: `${dateLabel(start)}, ${clockOf(start)} to ${clockOf(toLocalTime(minutes + HOUR))}`,
     verdict,
-    confidence: confidenceOf(daysAhead),
-    rows: Object.entries(WORDS.factors).map(([factor, { name }]) => {
+    confidence: hasPm25 ? confidence : withoutPm25Text(confidence),
+    rows: listed.map(([factor, { name }]) => {
       const result = factors.find((each) => each.factor === factor) ?? {
         factor,
         value: null,

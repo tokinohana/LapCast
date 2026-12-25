@@ -300,6 +300,7 @@ Short, factual, and never cheerful about bad air.
 | Token refused | WAQI did not accept your token. Check it in Settings. |
 | Every window is SKIP | No good window |
 | Days 1-2, days 3-5 | Estimate, Low confidence |
+| PM2.5 left out of the calendar | Without PM2.5, or "Estimate, without PM2.5" |
 
 - Always a 24-hour clock time. Never "5 min ago" or "just now".
 - A space between number and unit: `28.4 µg/m³`, `29 °C`, `0 mm`.
@@ -324,6 +325,8 @@ Short, factual, and never cheerful about bad air.
 **Factor details.** A bottom sheet on phones, a side panel on desktop. Lists all eight factors in the order used by `RULES.md` section 3, with value and verdict. Missing factors stay in the list as "No data". The page behind it is dimmed with `scrim` at half strength.
 
 **Settings fields.** Label above, 1px outline, helper text below. Errors use the SKIP text colour, plus an icon and a sentence saying how to fix it. Profile is a two-option radio group.
+
+**Forecast accuracy.** The last section in Settings, below Save, because nothing in it can be changed. Shows the number of comparisons, then "12 of 30" counts in plain rows. No percentages, charts or verdict colours. One sentence says what it means for the calendar. When PM2.5 is left out, the calendar says so above the grid and links here.
 
 **Widgets.** 4x2 shows verdict, start-by time, reason, PM2.5, feels-like temperature, rain, next window, station, update time and refresh. Refresh is a plain icon in the top right corner, with no border or background of its own; PM2.5, feels-like temperature and rain sit at the bottom right. 2x2 shows only verdict, start-by time and reason. On the Redmi 4x2 measures 346x176dp and 2x2 measures 156x176dp. The whole widget is one solid verdict colour. Use only rows, columns, solid colours, rounded corners, system text and simple icons (`ARCHITECTURE.md` section 5).
 

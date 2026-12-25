@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { limitsFor } from "../src/core/limits.js";
-import { hourVerdict } from "../src/core/verdict.js";
+import { hourVerdict, pm25Band, withoutPm25 } from "../src/core/verdict.js";
 import { loadVectors } from "./vectors.js";
 
 for (const { name, profile, adjacentStorm, conditions, expected } of loadVectors("hour")) {
@@ -55,4 +55,23 @@ for (const required of ["pm25", "apparentTemp", "rainMm", "weatherCode"]) {
 
 test("an unknown profile is rejected", () => {
   assert.throws(() => limitsFor("relaxed"), /Unknown profile/);
+});
+
+for (const { name, profile, adjacentStorm, conditions, expected } of loadVectors(
+  "hour_without_pm25",
+)) {
+  test(`hour_without_pm25: ${name}`, () => {
+    const hour = hourVerdict(conditions, limitsFor(profile), adjacentStorm);
+    const { verdict, reason, factors } = withoutPm25({ start: "2027-01-10T05:00", ...hour });
+    assert.deepEqual({ verdict, reason }, expected);
+    assert.ok(factors.every(({ factor }) => factor !== "pm25"));
+  });
+}
+
+test("the PM2.5 band truncates first, like the hour verdict", () => {
+  const { pm25 } = limitsFor("standard");
+  assert.deepEqual(
+    [35.49, 35.5, 55.49, 55.5].map((value) => pm25Band(value, pm25)),
+    ["GO", "CAUTION", "CAUTION", "SKIP"],
+  );
 });

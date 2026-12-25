@@ -29,3 +29,4 @@
 - 2026-12-25, repo prepared for GitHub: `.gitignore` extended, `CLAUDE.md` and `.claude/` no longer tracked (they stay on this Mac). Checked files and history for tokens and private coordinates: none found.
 - 2026-12-25, repo public at https://github.com/tokinohana/LapCast, published by the user. Before that, the user's email, `CLAUDE.md` and `.claude/` were removed from the history. Missed: O3 asks for a made-up WAQI fixture first (see `PLAN.md`).
 - 2026-12-25, progress review: W1 to W3 and D are done, and W4 and W5 are built but still need phone checks. W0.3 is still open. W6 (accuracy check, design freeze) is not started, and the live site does not have W5 yet.
+- 2026-12-25, O3 done, approved by the user: `fixtures/waqi-station.json` now holds made-up values, in the current files and in every earlier commit. Three expected values in `parse.test.js` and `snapshot.test.js` changed to match (PM2.5 and reading time). The rules did not change.

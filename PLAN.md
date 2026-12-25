@@ -162,7 +162,7 @@ This task does not depend on the webapp. Running it earlier as a throwaway test 
 - **O1** README with setup, limits and credits. Choose a licence.
 - **O2** Email WAQI about public non-profit use.
 - **O3** Replace the WAQI fixture with made-up values, then scan the full git history for tokens, coordinates and real WAQI responses before publishing.
-  *Status, 25 December 2026:* the repo was made public with the real WAQI response still in `fixtures/` and in the history. Tokens and private coordinates were checked: none found. Replacing the fixture changes expected values in existing tests, so the user decides.
+  *Done:* 25 December 2026, approved by the user. The real response was replaced in every commit and `main` was overwritten.
 
 # Manual checks on the phone
 

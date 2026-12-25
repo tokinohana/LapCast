@@ -200,7 +200,7 @@ components:
 
 # LapCast design system
 
-**Status: draft, before W4.** Until W4.1, the values above are proposals. W4.1 copies the approved ones into `design/tokens.json`, which then becomes the source of truth. If the two ever differ, `tokens.json` wins.
+**Status: approved by the user on 25 December 2026 (W6.3).** The approved screens are in `design/reference/`. The values above were the starting point for `design/tokens.json`, which is now the source of truth. If the two ever differ, `tokens.json` wins. The font may still change later.
 
 The prompts for Google Stitch are in `design/stitch-prompts.md`. The rules behind each verdict are in `RULES.md`. Nothing here changes them.
 

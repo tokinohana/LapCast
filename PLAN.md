@@ -21,6 +21,14 @@ Claude stops and asks only when it is critical:
 
 # Phase 1: Webapp
 
+**Status, 25 December 2026.** Everything in W1 to W6 and D is built and live. Still open, all for the user:
+
+- W0.3, the 10-morning station check.
+- F1 to F7 on the real Redmi, which also closes W4.4 and W5. So far they were only checked in a desktop browser, apart from a first try on the phone.
+- The rest of the phase gate below.
+
+`PROGRESS.md` has the details of each task.
+
 ## W0. Prove the risky parts first
 
 - **W0.1 Browser access.** One bare page on the real HTTPS host. It gets location and calls all three APIs from `ARCHITECTURE.md` section 6.
@@ -80,7 +88,6 @@ How it fits: `DESIGN.md` proposes, `design/tokens.json` decides once W4.1 exists
 
 Follow `DESIGN.md` for layout, wording and components, and `design/mockups/` where they exist.
 
-
 - **W4.1** `design/tokens.json`, filled with the values from `DESIGN.md`, and the script that generates `tokens.css` from it. From here on, `tokens.json` wins if the two differ.
 - **W4.2** Now screen with real data, light and dark.
 - **W4.3** Settings: token, station IDs, hours, run length, profile, limits, manual place.
@@ -102,6 +109,7 @@ Follow `DESIGN.md` for layout, wording and components, and `design/mockups/` whe
   *Done when:* F5 passes. Whenever 30 comparisons are reached, apply AC5.3 honestly.
 - **W6.3** Freeze the design. Save reference screenshots of every screen and both widget previews, light and dark, in `design/reference/`.
   *Done when:* F7 web criteria pass and the user approves the screenshots.
+  *Done:* 25 December 2026. The user leaves the font for later. A new font is a design change, so the screenshots must then be taken again, and phase gate point 3 stays open until it is decided.
 
 ---
 
@@ -160,7 +168,9 @@ This task does not depend on the webapp. Running it earlier as a throwaway test 
 # Open source (optional, after either phase)
 
 - **O1** README with setup, limits and credits. Choose a licence.
+  *Partly done:* the user wrote the README on 25 December 2026. No licence is chosen yet.
 - **O2** Email WAQI about public non-profit use.
+  *Open.* `SPEC.md` section 7 asks for this before open sourcing, and the repo is already public.
 - **O3** Replace the WAQI fixture with made-up values, then scan the full git history for tokens, coordinates and real WAQI responses before publishing.
   *Done:* 25 December 2026, approved by the user. The real response was replaced in every commit and `main` was overwritten.
 

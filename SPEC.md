@@ -1,6 +1,6 @@
 # LapCast: product spec
 
-Working name. Status: draft v3, 24 December 2026. Webapp first, then Android.
+Working name. Status: v3, 24 December 2026, status updated 25 December 2026. The webapp is built and live. Android has not started.
 
 ## 1. What it is
 
@@ -18,7 +18,7 @@ It is built in two phases:
 
 Phase 2 starts only after the phase gate in `PLAN.md`.
 
-Target device for both: Redmi Note 13 Pro 5G. The webapp also works in a desktop browser. Personal use, possibly open source later. Never paid.
+Target device for both: Redmi Note 13 Pro 5G. The webapp also works in a desktop browser. Personal use. The code has been public on GitHub since 25 December 2026, without a licence so far. Never paid.
 
 ## 2. Principles
 

@@ -12,7 +12,7 @@
 | Network | `fetch` | A few GET requests do not need more |
 | Storage | `localStorage` | One snapshot, settings, and a small accuracy log |
 | Location | Browser geolocation, low accuracy | Needs HTTPS |
-| Hosting | Vercel, static files from `web/` only | Free HTTPS, no server to maintain. `web/vercel.json` sets the headers; `web/test/` is not uploaded |
+| Hosting | Vercel, static files from `web/` only | Free HTTPS, no server to maintain. `web/vercel.json` sets the headers; `web/test/` is not served. A push to `main` on GitHub goes live, so run `make check` first |
 
 ### Phase 2: Android
 

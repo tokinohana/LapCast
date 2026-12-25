@@ -50,3 +50,4 @@
 - 2026-12-25, fonts went live, approved by the user: all 58 app files match the repo, and a test file, `PROGRESS.md` and `.env.local` are not served. In a clean desktop Chrome all four pages open offline with their fonts.
 - 2026-12-25, font changed by the user: Barlow Condensed, upright, replaces Newsreader Italic for the verdict, headlines and wordmark. The font test now checks for it instead of italics. `make check` passes with 377 tests. By the user's choice it was not checked in a browser, and `design/reference/` still shows Newsreader. Not live yet.
 - 2026-12-25, Barlow Condensed went live, approved by the user: all 58 app files match the repo, and the old Newsreader files, a test file, `PROGRESS.md` and `.env.local` are not served.
+- 2026-12-25, the user approved Barlow Condensed after seeing it live. All 52 reference screenshots were taken again with it and looked over: nothing cut off, no sideways overflow, no page errors.

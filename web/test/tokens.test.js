@@ -50,3 +50,45 @@ test("both themes define the same colours", () => {
 test("forecast words never say GO", () => {
   assert.ok(Object.values(words.forecast).every((word) => !/\bgo\b/i.test(word)));
 });
+
+const { typography, fonts } = JSON.parse(
+  readFileSync(new URL("../../design/tokens.json", import.meta.url), "utf8"),
+);
+const web = new URL("../", import.meta.url);
+
+test("every text style names a font, and its file is there in that weight and slope", () => {
+  for (const [name, { fontFamily, fontStyle, weight }] of Object.entries(typography)) {
+    assert.ok(fonts[fontFamily], `${name}: ${fontFamily}`);
+    if (fontFamily === "system-ui") continue;
+    const match = fonts[fontFamily].files.find(
+      (file) => file.style === fontStyle && file.weight === weight,
+    );
+    assert.ok(match, `${name}: ${fontFamily} ${fontStyle} ${weight}`);
+    assert.equal(
+      readFileSync(new URL(`fonts/${match.file}`, web)).toString("latin1", 0, 4),
+      "wOF2",
+    );
+  }
+});
+
+test("only the verdict, headlines and the brand are italic, and widgets use the system font", () => {
+  const named = (matches) =>
+    Object.entries(typography)
+      .filter(([, style]) => matches(style))
+      .map(([name]) => name);
+  assert.deepEqual(
+    named(({ fontStyle }) => fontStyle === "italic"),
+    ["verdict", "headline", "brand"],
+  );
+  assert.deepEqual(
+    named(({ fontFamily }) => fontFamily === "system-ui"),
+    ["widget-verdict-wide", "widget-verdict-small"],
+  );
+});
+
+test("every page may load the app's own fonts, and no others", () => {
+  for (const page of ["index", "calendar", "settings", "widget-preview"]) {
+    assert.match(readFileSync(new URL(`${page}.html`, web), "utf8"), /; font-src 'self';/, page);
+  }
+  assert.doesNotMatch(readFileSync(new URL("src/tokens.css", web), "utf8"), /https?:/);
+});

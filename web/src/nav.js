@@ -21,7 +21,7 @@ export function renderNav(current) {
       el(
         "div",
         { class: "nav-inner" },
-        el("span", { class: "nav-brand type-title" }, "LapCast"),
+        el("span", { class: "nav-brand type-brand" }, "LapCast"),
         ...links,
       ),
     );

@@ -58,39 +58,48 @@ colors:
     scrim: "#000000"
 typography:
   verdict:
-    fontFamily: Roboto
+    fontFamily: Newsreader
+    fontStyle: italic
     fontSize: 56px
     fontWeight: 800
     lineHeight: 1
-    letterSpacing: -0.02em
+    letterSpacing: 0em
   headline:
-    fontFamily: Roboto
+    fontFamily: Newsreader
+    fontStyle: italic
     fontSize: 24px
     fontWeight: 700
     lineHeight: 1.25
+    fontFeature: '"lnum", "tnum"'
+  brand:
+    fontFamily: Newsreader
+    fontStyle: italic
+    fontSize: 18px
+    fontWeight: 700
+    lineHeight: 1.35
   title:
-    fontFamily: Roboto
+    fontFamily: IBM Plex Sans
     fontSize: 18px
     fontWeight: 700
     lineHeight: 1.35
   value:
-    fontFamily: Roboto
+    fontFamily: IBM Plex Sans
     fontSize: 18px
     fontWeight: 600
     lineHeight: 1.35
-    fontFeature: '"tnum"'
+    fontFeature: '"lnum", "tnum"'
   body:
-    fontFamily: Roboto
+    fontFamily: IBM Plex Sans
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: Roboto
+    fontFamily: IBM Plex Sans
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.4
   cell:
-    fontFamily: Roboto
+    fontFamily: IBM Plex Sans
     fontSize: 12px
     fontWeight: 600
     lineHeight: 1.2
@@ -200,7 +209,7 @@ components:
 
 # LapCast design system
 
-**Status: approved by the user on 25 December 2026 (W6.3).** The approved screens are in `design/reference/`. The values above were the starting point for `design/tokens.json`, which is now the source of truth. If the two ever differ, `tokens.json` wins. The font may still change later.
+**Status: approved by the user on 25 December 2026 (W6.3).** The approved screens are in `design/reference/`. The values above were the starting point for `design/tokens.json`, which is now the source of truth. If the two ever differ, `tokens.json` wins.
 
 The prompts for Google Stitch are in `design/stitch-prompts.md`. The rules behind each verdict are in `RULES.md`. Nothing here changes them.
 
@@ -238,17 +247,24 @@ Dark theme is a full palette, not an inversion. Its solid colours are slightly d
 
 ## Typography
 
-One family: the phone's own system font. `Roboto` in the tokens is a stand-in, because Stitch needs a font name. The webapp uses `system-ui, sans-serif` and loads no font files.
+Two families, chosen by the user on 25 December 2026, plus the system font for widgets:
+
+- **Newsreader Italic** for the verdict word, headlines and the LapCast wordmark. Nothing else is italic.
+- **IBM Plex Sans**, always upright, for everything you read or tap: headings, buttons, values, body text, labels and calendar cells.
+- **The system font** for all text in a widget, not only the verdict, because Android's widget toolkit cannot load fonts. `Roboto` in the widget tokens above is a stand-in for it.
+
+The font files are in `web/fonts/` with their licences (Open Font License), and LapCast serves them itself. They hold Latin letters only: any other letter falls back to the system font. Until a font has loaded, the text shows in the fallback font.
 
 - **verdict:** the one big word. Used once per screen, only for the NOW verdict.
-- **headline:** the start-by line, and screen titles.
+- **headline:** the start-by line, and screen titles. Equal-width digits, so clock times sit flat.
+- **brand:** the LapCast wordmark in the desktop bar.
 - **title:** section headings and buttons.
 - **value:** measurements and times, with equal-width digits so columns line up.
 - **body:** reasons, explanations and settings.
 - **label:** station, update time, units, column headings.
 - **cell:** calendar cells only. Nothing is smaller than 12px.
 
-GO, CAUTION, SKIP and NO DATA are written in capitals. Everything else is sentence case. Implement sizes in `rem`, so the phone's font size setting works. At the largest setting, text wraps and panels grow. The verdict and start-by time are never cut off.
+GO, CAUTION, SKIP and NO DATA are written in capitals. Everything else is sentence case. Implement sizes in `rem`, so the phone's font size setting works. At the largest setting, text wraps and panels grow. The verdict and start-by time are never cut off. CAUTION, with its slant, is about 5 times as wide as its font size, so the verdict is capped at a fifth of the panel's inner width.
 
 ## Layout
 
@@ -342,4 +358,5 @@ Short, factual, and never cheerful about bad air.
 - Don't write GO in the calendar.
 - Don't combine factors into a score, gauge, ring or percentage. The worst factor decides.
 - Don't add weather photos, maps, illustrations, greetings, streaks or running statistics.
-- Don't use shadows, gradients, blur or custom fonts.
+- Don't use shadows, gradients or blur.
+- Don't add a third font family, use italics for body text, or load fonts from another site.

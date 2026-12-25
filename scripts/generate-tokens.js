@@ -15,29 +15,49 @@ const px = (value) => `${value}px`;
 const rule = (selector, lines) =>
   `${selector} {\n${lines.map((line) => `  ${line}\n`).join("")}}\n`;
 
+const fontStack = (fonts, family) =>
+  `${family.includes(" ") ? `"${family}"` : family}, ${fonts[family].fallback}`;
+
+const fontFaces = (fonts) =>
+  Object.entries(fonts).flatMap(([family, { files }]) =>
+    files.map(({ style, weight, file }) =>
+      rule("@font-face", [
+        `font-family: "${family}";`,
+        `font-style: ${style};`,
+        `font-weight: ${weight};`,
+        "font-display: swap;",
+        `src: url("../fonts/${file}") format("woff2");`,
+      ]),
+    ),
+  );
+
 function typographyRule([name, style]) {
   const lines = [
+    `font-family: var(--font-${name});`,
+    `font-style: ${style.fontStyle};`,
     `font-size: ${style.size / REM_PX}rem;`,
     `font-weight: ${style.weight};`,
     `line-height: ${style.lineHeight};`,
   ];
   if (style.letterSpacing) lines.push(`letter-spacing: ${style.letterSpacing}em;`);
-  if (style.tabularNumbers) lines.push("font-variant-numeric: tabular-nums;");
+  if (style.tabularNumbers) lines.push("font-variant-numeric: lining-nums tabular-nums;");
   return rule(`.type-${name}`, lines);
 }
 
-function tokensCss({ colors, typography, rounded, spacing, widget, motion }) {
+function tokensCss({ colors, fonts, typography, rounded, spacing, widget, motion }) {
   const color = (theme) => declarations("color", colors[theme], String);
   const shared = [
     ...declarations("rounded", rounded, px),
     ...declarations("space", spacing, px),
     ...declarations("widget", widget, px),
+    ...declarations("font", typography, ({ fontFamily }) => fontStack(fonts, fontFamily)),
     ...declarations("type-size", typography, ({ size }) => `${size / REM_PX}rem`),
     ...declarations("motion", motion, ({ durationMs, easing }) => `${durationMs}ms ${easing}`),
   ];
   const darkRoot = rule(":root", ["color-scheme: dark;", ...color("dark")]);
   return [
     `/* ${NOTICE} */\n`,
+    ...fontFaces(fonts),
     rule(":root", ["color-scheme: light;", ...color("light"), ...shared]),
     `@media (prefers-color-scheme: dark) {\n${darkRoot}}\n`,
     // For showing one theme regardless of the device's, as the widget preview does.

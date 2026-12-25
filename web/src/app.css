@@ -32,7 +32,7 @@ body {
   padding-bottom: calc(72px + env(safe-area-inset-bottom));
   background: var(--color-background);
   color: var(--color-on-surface);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
   overflow-wrap: anywhere;
 }
 
@@ -129,14 +129,14 @@ nav {
   border-radius: var(--rounded-panel);
 }
 
-/* CAUTION is about 4.4 times as wide as its letters are high. Tied to the panel, the word
-   shrinks at very large font settings instead of breaking in two. */
+/* CAUTION, with the overhang of its last slanted letter, is about 5 times as wide as its font
+   size. Tied to the panel, the word shrinks at very large font settings instead of breaking in two. */
 .panel {
   container-type: inline-size;
 }
 
 .panel .type-verdict {
-  font-size: min(var(--type-size-verdict), 22cqi);
+  font-size: min(var(--type-size-verdict), 20cqi);
   white-space: nowrap;
 }
 
@@ -662,6 +662,10 @@ button.cell {
   align-items: center;
 }
 
+.station .button-text {
+  flex: none;
+}
+
 .note {
   display: flex;
   align-items: start;
@@ -712,6 +716,11 @@ button.cell {
   height: var(--widget-height);
   padding: 12px var(--space-md);
   border-radius: var(--rounded-widget);
+}
+
+/* Glance can only use the system font, so every text in a widget does, not just the verdict. */
+.widget [class*="type-"] {
+  font-family: var(--font-widget-verdict-wide);
 }
 
 .widget-wide {

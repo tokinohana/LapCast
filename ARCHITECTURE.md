@@ -43,6 +43,7 @@ Deliberately left out: a backend, web frameworks, dependency injection framework
     scripts/               Generates tokens.css, words.js and icons.js from design/
     web/
       *.html               One page per screen: index (Now), calendar, settings, widget-preview
+      fonts/               Newsreader and IBM Plex Sans, with their licences
       sw.js                Saves the app files for offline use. A test checks its file list
       src/core/            Rules, windows, correction, API parsing. Pure functions.
       src/                 Screens, location, network, storage
@@ -126,7 +127,7 @@ Glance cannot draw everything CSS can. The preview is limited to:
 
 Not allowed in the preview: custom fonts, gradients, shadows, blur, animation, hover, overlapping text, or charts.
 
-The other screens may use more, but every such effect must be recreated in Compose later. Prefer the system font everywhere.
+The other screens may use more, but every such effect must be recreated in Compose later. Custom fonts are allowed there: the webapp uses the two in `web/fonts/`, and the Android app screens can bundle the same families. The widget cannot.
 
 ## 6. APIs
 
@@ -176,6 +177,7 @@ Webapp:
 - The user types their own WAQI token into Settings. It is never in the code, the repository or the deployed files, because anything shipped to a browser is public.
 - The token sits in `localStorage`, which any script on the same domain can read. So: no third-party scripts, and do not share a domain with other projects. `username.github.io` is one domain for all of that user's project pages.
 - The service worker caches app files only, never API requests or responses. It tries the network first, so a new version is not hidden by an old cache.
+- Fonts are served from `web/fonts/`, never from a font service. Browsers may keep them for a year (`web/vercel.json`), so give a changed font file a new name.
 - Ask search engines not to index the page.
 
 Android:

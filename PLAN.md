@@ -109,7 +109,7 @@ Follow `DESIGN.md` for layout, wording and components, and `design/mockups/` whe
   *Done when:* F5 passes. Whenever 30 comparisons are reached, apply AC5.3 honestly.
 - **W6.3** Freeze the design. Save reference screenshots of every screen and both widget previews, light and dark, in `design/reference/`.
   *Done when:* F7 web criteria pass and the user approves the screenshots.
-  *Done:* 25 December 2026. The user leaves the font for later. A new font is a design change, so the screenshots must then be taken again, and phase gate point 3 stays open until it is decided.
+  *Done:* 25 December 2026. The same day the user chose the fonts (Newsreader Italic and IBM Plex Sans, `DESIGN.md`), and the screenshots were taken again. No design change is pending.
 
 ---
 
@@ -152,6 +152,7 @@ This task does not depend on the webapp. Running it earlier as a throwaway test 
 ## A3. Port the design
 
 - **A3.1** 4x2 and 2x2 widgets, light and dark, matching `design/reference/`.
+  Known gap: at 200% text the widget preview cuts off words, including CAUTION and the start-by time (manual check 6). Settle how the widget shrinks or drops text in the web preview first.
 - **A3.2** Settings screen.
 - **A3.3** Refresh activity wired to real data.
 - **A3.4** Hourly best-effort job.
